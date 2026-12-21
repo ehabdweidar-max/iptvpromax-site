@@ -26,6 +26,7 @@ nav a:hover{background:var(--card)}
 .btn{display:inline-block;background:var(--gold);color:#0a1128;padding:1rem 2rem;border-radius:14px;font-weight:800;font-size:1.2rem;text-decoration:none;border:0;cursor:pointer;font-family:inherit;min-height:60px}
 .btn.alt{background:transparent;color:var(--gold);border:2px solid var(--gold)}
 .btn.wa{background:var(--green);color:#062b16}
+.btn.instapay{background:#5b2d8e;color:#fff;display:block;margin-top:.7rem}
 .btn:active{transform:scale(.98)}
 .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:1.4rem;margin:1.2rem 0}
 h2{color:var(--gold);font-size:1.7rem;margin:.2rem 0 1rem}
@@ -94,7 +95,7 @@ a{color:#8ec5ff}
   <section class="card" id="download">
     <h2 data-i18n="dl_title"></h2>
     <p data-i18n="dl_android"></p>
-    <p><a class="btn" id="apk-link" href="downloads/iptv-pro-max-1.4.8.apk" download data-i18n="dl_btn"></a></p>
+    <p><a class="btn" id="apk-link" href="downloads/iptv-pro-max-1.4.10.apk" download data-i18n="dl_btn"></a></p>
     <p class="muted" data-i18n="dl_meta"></p>
     <h3 data-i18n="dl_phone_t"></h3>
     <ol class="big"><li data-i18n="dl_p1"></li><li data-i18n="dl_p2"></li><li data-i18n="dl_p3"></li></ol>
@@ -118,6 +119,9 @@ a{color:#8ec5ff}
         <h3 data-i18n="eg_t"></h3><div class="price">$2</div>
         <p class="muted" data-i18n="once"></p>
         <button class="btn buy-btn" type="button" data-region="egypt" data-i18n="buy_btn"></button>
+        <a class="btn instapay" href="https://ipn.eg/S/ehab147000/instapay/4QYWVX" target="_blank" rel="noopener" data-i18n="instapay_btn"></a>
+        <p class="muted" data-i18n="instapay_note"></p>
+        <button class="btn wa" type="button" id="instapay-wa" data-i18n="instapay_wa"></button>
       </div>
       <div class="card price-card">
         <h3 data-i18n="intl_t"></h3><div class="price">$4</div>
@@ -159,7 +163,7 @@ a{color:#8ec5ff}
 
 <script>
 /* ===== Launch config: Whop checkout links.
-   APK file: copy ../noor-play-android/release/iptv-pro-max-1.4.8.apk to downloads/ at deploy. ===== */
+   APK file: copy ../noor-play-android/release/iptv-pro-max-1.4.10.apk to downloads/ at deploy. ===== */
 const WHOP_LINKS = { egypt: "https://whop.com/iptv-pro-max/iptv-pro-max-lifetime-egypt", intl: "https://whop.com/iptv-pro-max/iptv-pro-max-lifetime-saudi-other" };
 /* Auto-activation: when true, buy buttons go through the activation server,
    which attaches device_id as Whop checkout metadata (a plain ?device_id=
@@ -187,8 +191,8 @@ ar:{
  feat5:"التبديل بين عدة حسابات Xtream، مفضلة، استكمال المشاهدة من حيث وقفت، نسخ احتياطي مشفّر",
  feat6:"تقديم وتأخير سهل بالريموت، وقائمة إعدادات واضحة تحت شريط الوقت",
  dl_title:"⬇ تحميل التطبيق",
- dl_android:"نسخة أندرويد (موبايل + Android TV) — الإصدار 1.4.8:",
- dl_btn:"حمّل IPTV Pro Max 1.4.8 (APK)",
+ dl_android:"نسخة أندرويد (موبايل + Android TV) — الإصدار 1.4.10:",
+ dl_btn:"حمّل IPTV Pro Max 1.4.10 (APK)",
  dl_meta:"حجم الملف حوالي 6.4 ميجا · يعمل على أندرويد 5 أو أحدث",
  dl_phone_t:"التثبيت على الموبايل",
  dl_p1:"اضغط زر التحميل وانتظر اكتمال التنزيل.",
@@ -196,7 +200,7 @@ ar:{
  dl_p3:"اضغط «تثبيت» ثم «فتح»، واختر لغتك العربية أو الإنجليزية.",
  dl_tv_t:"التثبيت على شاشة Android TV",
  dl_t1:"حمّل الملف على موبايلك أو الكمبيوتر وانقله للشاشة بفلاشة USB، أو افتح هذا الموقع من متصفح الشاشة.",
- dl_t2:"من مدير ملفات الشاشة افتح ملف iptv-pro-max-1.4.8.apk واضغط «تثبيت» (اسمح بالتثبيت من مصادر غير معروفة لو طُلب منك).",
+ dl_t2:"من مدير ملفات الشاشة افتح ملف iptv-pro-max-1.4.10.apk واضغط «تثبيت» (اسمح بالتثبيت من مصادر غير معروفة لو طُلب منك).",
  dl_t3:"افتح التطبيق من قائمة التطبيقات، وكل التحكم بالريموت: OK لعرض القوائم، والأسهم للتقديم والتأخير.",
  dl_lg:"📺 شاشات LG: نسخة LG webOS قادمة قريبًا على متجر LG الرسمي — تابعنا أو كلّمنا واتساب وسنخبرك عند نزولها.",
  dl_play:"نسخة Google Play قادمة أيضًا بتجربة 14 يومًا.",
@@ -207,6 +211,9 @@ ar:{
  devid_label:"رقم الجهاز (XXXX-XXXX):",
  eg_t:"🇪🇬 مصر",intl_t:"🌍 السعودية وباقي الدول",once:"دفعة واحدة · مدى الحياة · جهاز واحد",
  buy_btn:"ادفع بالبطاقة الآن",
+ instapay_btn:"🇪🇬 ادفع InstaPay بالجنيه المصري",
+ instapay_note:"داخل مصر فقط: السعر 2 دولار، ويُدفع ما يعادله بالجنيه المصري عبر InstaPay إلى ehab147000@instapay. كلّمنا واتساب أولًا لتأكيد المبلغ بالجنيه، وبعد الدفع ابعت لنا صورة الإيصال ورقم جهازك واتساب وسنرسل لك كود التفعيل. التفعيل بـInstaPay يدوي وليس فوريًا تلقائيًا.",
+ instapay_wa:"💬 واتساب: تأكيد مبلغ InstaPay / إرسال الإيصال",
  buy_how:"الدفع آمن بالفيزا أو الماستركارد عبر Whop. بعد إتمام الدفع يتفعّل التطبيق على جهازك مباشرة، ويصلك كود التفعيل أيضًا على بريدك. السعر يُحدَّد حسب دولة المشتري.",
  buy_soon:"الدفع بالبطاقة سيُفتح قريبًا جدًا. للشراء الآن كلّمنا واتساب على 01067546219 وسنفعّل لك جهازك مباشرة.",
  buy_need_id:"من فضلك اكتب رقم جهازك أولًا بصيغة XXXX-XXXX (تجده في شاشة التفعيل داخل التطبيق).",
@@ -218,7 +225,7 @@ ar:{
  q3:"التجربة المجانية مدتها قد إيه؟",
  a3:"7 أيام من أول تشغيل لنسخة التحميل المباشر ونسخة LG، و14 يومًا لنسخة Google Play. بعد انتهائها تحتاج كود تفعيل مدى الحياة لجهازك.",
  q4:"دفعت، إزاي يتفعّل التطبيق؟",
- a4:"لو كتبت رقم جهازك قبل الدفع، يتفعّل التطبيق تلقائيًا فور إتمام الدفع، ويصلك الكود على بريدك أيضًا لإدخاله يدويًا من شاشة التفعيل عند الحاجة.",
+ a4:"بالبطاقة: لو كتبت رقم جهازك قبل الدفع، يتفعّل التطبيق تلقائيًا فور إتمام الدفع، ويصلك الكود على بريدك أيضًا. بـInstaPay داخل مصر: كلّمنا واتساب لتأكيد المبلغ بالجنيه، وبعد الدفع ابعت الإيصال ورقم جهازك واتساب وسنرسل لك الكود يدويًا.",
  q5:"التفعيل لجهاز واحد ولا كل أجهزتي؟",
  a5:"كل كود تفعيل مرتبط بجهاز واحد (رقم الجهاز الذي كتبته). لو عندك شاشة وموبايل، تحتاج كودًا لكل جهاز.",
  q6:"حصلت مشكلة، أكلم مين؟",
@@ -247,8 +254,8 @@ en:{
  feat5:"Switch between multiple Xtream accounts, favorites, resume where you stopped, encrypted backup",
  feat6:"Easy seek with the remote and a clear settings row under the timeline",
  dl_title:"⬇ Download the app",
- dl_android:"Android version (phone + Android TV) — version 1.4.8:",
- dl_btn:"Download IPTV Pro Max 1.4.8 (APK)",
+ dl_android:"Android version (phone + Android TV) — version 1.4.10:",
+ dl_btn:"Download IPTV Pro Max 1.4.10 (APK)",
  dl_meta:"File size about 6.4 MB · Works on Android 5 or newer",
  dl_phone_t:"Install on your phone",
  dl_p1:"Tap the download button and wait for the download to finish.",
@@ -256,7 +263,7 @@ en:{
  dl_p3:"Tap “Install”, then “Open”, and choose Arabic or English.",
  dl_tv_t:"Install on Android TV",
  dl_t1:"Download the file to your phone or computer and copy it to the TV with a USB stick, or open this site in the TV browser.",
- dl_t2:"In the TV file manager open iptv-pro-max-1.4.8.apk and tap “Install” (allow unknown sources if asked).",
+ dl_t2:"In the TV file manager open iptv-pro-max-1.4.10.apk and tap “Install” (allow unknown sources if asked).",
  dl_t3:"Open the app from the apps list. Everything works with the remote: OK shows the menus, Left/Right seek.",
  dl_lg:"📺 LG TVs: the LG webOS version is coming soon to the official LG Content Store — message us on WhatsApp and we will tell you when it is live.",
  dl_play:"A Google Play version is also coming, with a 14-day trial.",
@@ -267,6 +274,9 @@ en:{
  devid_label:"Device ID (XXXX-XXXX):",
  eg_t:"🇪🇬 Egypt",intl_t:"🌍 Saudi Arabia & other countries",once:"One-time payment · Lifetime · One device",
  buy_btn:"Pay by card now",
+ instapay_btn:"🇪🇬 Pay with InstaPay in EGP (Egypt)",
+ instapay_note:"Inside Egypt only: the price is $2, paid as its Egyptian-pound equivalent via InstaPay to ehab147000@instapay. Message us on WhatsApp first to confirm the EGP amount, then after paying send us the receipt and your Device ID on WhatsApp and we will send your activation code. InstaPay activation is manual, not instant/automatic.",
+ instapay_wa:"💬 WhatsApp: confirm InstaPay amount / send receipt",
  buy_how:"Secure Visa/Mastercard payment via Whop. After payment the app activates on your device immediately, and your code is also emailed to you. Price depends on the buyer's country.",
  buy_soon:"Card payment opens very soon. To buy now, message us on WhatsApp +20 106 754 6219 and we will activate your device right away.",
  buy_need_id:"Please type your Device ID first, in the format XXXX-XXXX (you will find it on the activation screen inside the app).",
@@ -278,7 +288,7 @@ en:{
  q3:"How long is the free trial?",
  a3:"7 days from first launch for the direct download and LG versions, and 14 days for Google Play. After that you need a lifetime activation code for your device.",
  q4:"I paid — how does activation work?",
- a4:"If you entered your Device ID before paying, the app activates automatically right after payment. Your code is also emailed to you to enter manually on the activation screen if needed.",
+ a4:"By card: if you entered your Device ID before paying, the app activates automatically right after payment, and your code is also emailed to you. By InstaPay inside Egypt: message us on WhatsApp to confirm the EGP amount, then send the receipt and your Device ID on WhatsApp and we will send your code manually.",
  q5:"Is activation for one device or all my devices?",
  a5:"Each code is bound to one device (the Device ID you entered). A TV and a phone each need their own code.",
  q6:"Something went wrong — who do I contact?",
@@ -334,6 +344,20 @@ document.querySelectorAll(".buy-btn").forEach(btn=>{
     }
   };
 });
+document.getElementById("instapay-wa").onclick = ()=>{
+  const id = idInput.value.trim();
+  const notice = document.getElementById("buy-notice");
+  if (!/^[A-Z0-9]{4}-[A-Z0-9]{4}$/.test(id)){
+    notice.textContent = T[lang].buy_need_id;
+    notice.style.display = "block";
+    idInput.focus();
+    return;
+  }
+  const msg = (lang==="ar")
+    ? "مرحبًا، عايز أفعّل IPTV Pro Max من داخل مصر بـInstaPay (السعر 2 دولار بما يعادله بالجنيه). رقم جهازي: " + id + ". من فضلك أكّد لي المبلغ بالجنيه قبل الدفع، وبعد الدفع هبعت لك صورة الإيصال هنا."
+    : "Hello, I want to activate IPTV Pro Max from inside Egypt via InstaPay ($2 in EGP equivalent). My Device ID: " + id + ". Please confirm the EGP amount before I pay; after paying I will send the receipt here.";
+  window.open("https://wa.me/201067546219?text=" + encodeURIComponent(msg), "_blank");
+};
 </script>
 </body>
 </html>
