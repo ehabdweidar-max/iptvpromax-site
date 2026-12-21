@@ -158,9 +158,9 @@ a{color:#8ec5ff}
 </div>
 
 <script>
-/* ===== Launch config: fill these two Creem checkout links after account approval.
+/* ===== Launch config: Whop checkout links.
    APK file: copy ../noor-play-android/release/iptv-pro-max-1.4.8.apk to downloads/ at deploy. ===== */
-const CREEM_LINKS = { egypt: "", intl: "" };
+const WHOP_LINKS = { egypt: "https://whop.com/iptv-pro-max/iptv-pro-max-lifetime-egypt", intl: "https://whop.com/iptv-pro-max/iptv-pro-max-lifetime-saudi-other" };
 
 const T = {
 ar:{
@@ -201,7 +201,7 @@ ar:{
  devid_label:"رقم الجهاز (XXXX-XXXX):",
  eg_t:"🇪🇬 مصر",intl_t:"🌍 السعودية وباقي الدول",once:"دفعة واحدة · مدى الحياة · جهاز واحد",
  buy_btn:"ادفع بالبطاقة الآن",
- buy_how:"الدفع آمن بالفيزا أو الماستركارد عبر Creem. بعد إتمام الدفع يتفعّل التطبيق على جهازك مباشرة، ويصلك كود التفعيل أيضًا على بريدك. السعر يُحدَّد حسب دولة المشتري.",
+ buy_how:"الدفع آمن بالفيزا أو الماستركارد عبر Whop. بعد إتمام الدفع يتفعّل التطبيق على جهازك مباشرة، ويصلك كود التفعيل أيضًا على بريدك. السعر يُحدَّد حسب دولة المشتري.",
  buy_soon:"الدفع بالبطاقة سيُفتح قريبًا جدًا. للشراء الآن كلّمنا واتساب على 01067546219 وسنفعّل لك جهازك مباشرة.",
  buy_need_id:"من فضلك اكتب رقم جهازك أولًا بصيغة XXXX-XXXX (تجده في شاشة التفعيل داخل التطبيق).",
  faq_title:"أسئلة شائعة",
@@ -261,7 +261,7 @@ en:{
  devid_label:"Device ID (XXXX-XXXX):",
  eg_t:"🇪🇬 Egypt",intl_t:"🌍 Saudi Arabia & other countries",once:"One-time payment · Lifetime · One device",
  buy_btn:"Pay by card now",
- buy_how:"Secure Visa/Mastercard payment via Creem. After payment the app activates on your device immediately, and your code is also emailed to you. Price depends on the buyer's country.",
+ buy_how:"Secure Visa/Mastercard payment via Whop. After payment the app activates on your device immediately, and your code is also emailed to you. Price depends on the buyer's country.",
  buy_soon:"Card payment opens very soon. To buy now, message us on WhatsApp +20 106 754 6219 and we will activate your device right away.",
  buy_need_id:"Please type your Device ID first, in the format XXXX-XXXX (you will find it on the activation screen inside the app).",
  faq_title:"Frequently asked questions",
@@ -316,7 +316,7 @@ document.querySelectorAll(".buy-btn").forEach(btn=>{
       idInput.focus();
       return;
     }
-    const link = CREEM_LINKS[btn.dataset.region];
+    const link = WHOP_LINKS[btn.dataset.region];
     if (link){
       const sep = link.includes("?") ? "&" : "?";
       window.location.href = link + sep + "device_id=" + encodeURIComponent(id);
