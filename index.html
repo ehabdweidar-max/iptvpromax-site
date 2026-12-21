@@ -161,6 +161,12 @@ a{color:#8ec5ff}
 /* ===== Launch config: Whop checkout links.
    APK file: copy ../noor-play-android/release/iptv-pro-max-1.4.8.apk to downloads/ at deploy. ===== */
 const WHOP_LINKS = { egypt: "https://whop.com/iptv-pro-max/iptv-pro-max-lifetime-egypt", intl: "https://whop.com/iptv-pro-max/iptv-pro-max-lifetime-saudi-other" };
+/* Auto-activation: when true, buy buttons go through the activation server,
+   which attaches device_id as Whop checkout metadata (a plain ?device_id=
+   on the product link never reaches the payment webhook). Flip to true
+   only after the Worker is deployed and tested. */
+const USE_ACTIVATION_SERVER = true;
+const ACTIVATION_SERVER = "https://iptv-activation.ehab2000eg.workers.dev";
 
 const T = {
 ar:{
@@ -317,7 +323,9 @@ document.querySelectorAll(".buy-btn").forEach(btn=>{
       return;
     }
     const link = WHOP_LINKS[btn.dataset.region];
-    if (link){
+    if (USE_ACTIVATION_SERVER){
+      window.location.href = ACTIVATION_SERVER + "/checkout?region=" + btn.dataset.region + "&device_id=" + encodeURIComponent(id);
+    } else if (link){
       const sep = link.includes("?") ? "&" : "?";
       window.location.href = link + sep + "device_id=" + encodeURIComponent(id);
     } else {
