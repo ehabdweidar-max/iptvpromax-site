@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IPTV Pro Max — مشغّل وسائط قانوني | Legal Media Player</title>
+<meta name="description" content="IPTV Pro Max: legal media player for your own Xtream / M3U playlist. Download, 7-day free trial, lifetime activation $2 Egypt / $4 other countries. No embedded channels or content.">
+<style>
+*{box-sizing:border-box}
+:root{--bg:#0a1128;--card:#121c3d;--line:#2a3a6e;--gold:#d4af37;--text:#f5f1e6;--muted:#c9c2ae;--green:#25d366}
+body{font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;margin:0;background:var(--bg);color:var(--text);line-height:1.8;font-size:18px}
+header{position:sticky;top:0;background:rgba(10,17,40,.96);border-bottom:1px solid var(--line);z-index:10}
+.bar{max-width:1000px;margin:auto;padding:.6rem 1rem;display:flex;align-items:center;gap:1rem;flex-wrap:wrap}
+.logo{font-weight:800;color:var(--gold);font-size:1.25rem;margin-inline-end:auto}
+nav{display:flex;gap:.4rem;flex-wrap:wrap}
+nav a{color:var(--text);text-decoration:none;padding:.45rem .8rem;border-radius:999px;font-size:1rem}
+nav a:hover{background:var(--card)}
+.lang{display:flex;border:2px solid var(--gold);border-radius:999px;overflow:hidden}
+.lang button{background:transparent;color:var(--text);border:0;padding:.5rem 1rem;font-size:1rem;font-weight:700;cursor:pointer;font-family:inherit}
+.lang button.on{background:var(--gold);color:#0a1128}
+.wrap{max-width:1000px;margin:auto;padding:1.5rem 1rem 3rem}
+.hero{text-align:center;padding:2.5rem 0 1rem}
+.hero h1{color:var(--gold);font-size:2.6rem;margin:.2rem 0;line-height:1.3}
+.hero p{font-size:1.25rem;max-width:720px;margin:.6rem auto}
+.cta{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;margin-top:1.4rem}
+.btn{display:inline-block;background:var(--gold);color:#0a1128;padding:1rem 2rem;border-radius:14px;font-weight:800;font-size:1.2rem;text-decoration:none;border:0;cursor:pointer;font-family:inherit;min-height:60px}
+.btn.alt{background:transparent;color:var(--gold);border:2px solid var(--gold)}
+.btn.wa{background:var(--green);color:#062b16}
+.btn:active{transform:scale(.98)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:1.4rem;margin:1.2rem 0}
+h2{color:var(--gold);font-size:1.7rem;margin:.2rem 0 1rem}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1rem}
+.step{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:1.2rem;text-align:center}
+.num{width:52px;height:52px;border-radius:50%;background:var(--gold);color:#0a1128;font-size:1.6rem;font-weight:800;display:flex;align-items:center;justify-content:center;margin:0 auto .6rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1rem}
+.price-card{text-align:center}
+.price{font-size:2.4rem;color:var(--gold);font-weight:800;line-height:1.2}
+.muted{color:var(--muted);font-size:.98rem}
+ol.big li,ul.big li{margin:.55rem 0}
+input[type=text]{width:100%;max-width:340px;font-size:1.4rem;text-align:center;letter-spacing:2px;padding:.8rem;border-radius:12px;border:2px solid var(--line);background:#0a1128;color:var(--text);direction:ltr;font-family:monospace}
+input[type=text]:focus{outline:3px solid var(--gold)}
+details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:1rem 1.2rem;margin:.7rem 0}
+summary{font-weight:700;cursor:pointer;font-size:1.1rem}
+.notice{display:none;background:#3a2f08;border:1px solid var(--gold);border-radius:12px;padding:1rem;margin-top:1rem}
+footer{opacity:.85;font-size:.95rem;margin-top:3rem;text-align:center}
+footer a{color:#8ec5ff;margin:0 .5rem}
+a{color:#8ec5ff}
+@media(max-width:640px){body{font-size:17px}.hero h1{font-size:2rem}.btn{width:100%;text-align:center}nav{display:none}}
+</style>
+</head>
+<body>
+<header><div class="bar">
+  <div class="logo">IPTV Pro Max</div>
+  <nav>
+    <a href="#download" data-i18n="nav_download"></a>
+    <a href="#buy" data-i18n="nav_buy"></a>
+    <a href="#faq" data-i18n="nav_faq"></a>
+    <a href="#support" data-i18n="nav_support"></a>
+  </nav>
+  <div class="lang" role="group" aria-label="Language / اللغة">
+    <button id="btn-ar" type="button">العربية</button>
+    <button id="btn-en" type="button">English</button>
+  </div>
+</div></header>
+
+<div class="wrap">
+  <section class="hero">
+    <h1 data-i18n="hero_title"></h1>
+    <p data-i18n="hero_sub"></p>
+    <p class="muted" data-i18n="hero_legal"></p>
+    <div class="cta">
+      <a class="btn" href="#download" data-i18n="hero_download"></a>
+      <a class="btn alt" href="#buy" data-i18n="hero_buy"></a>
+    </div>
+  </section>
+
+  <section>
+    <h2 data-i18n="how_title"></h2>
+    <div class="steps">
+      <div class="step"><div class="num">1</div><strong data-i18n="how1_t"></strong><p data-i18n="how1"></p></div>
+      <div class="step"><div class="num">2</div><strong data-i18n="how2_t"></strong><p data-i18n="how2"></p></div>
+      <div class="step"><div class="num">3</div><strong data-i18n="how3_t"></strong><p data-i18n="how3"></p></div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2 data-i18n="feat_title"></h2>
+    <ul class="big">
+      <li data-i18n="feat1"></li><li data-i18n="feat2"></li><li data-i18n="feat3"></li>
+      <li data-i18n="feat4"></li><li data-i18n="feat5"></li><li data-i18n="feat6"></li>
+    </ul>
+  </section>
+
+  <section class="card" id="download">
+    <h2 data-i18n="dl_title"></h2>
+    <p data-i18n="dl_android"></p>
+    <p><a class="btn" id="apk-link" href="downloads/iptv-pro-max-1.4.8.apk" download data-i18n="dl_btn"></a></p>
+    <p class="muted" data-i18n="dl_meta"></p>
+    <h3 data-i18n="dl_phone_t"></h3>
+    <ol class="big"><li data-i18n="dl_p1"></li><li data-i18n="dl_p2"></li><li data-i18n="dl_p3"></li></ol>
+    <h3 data-i18n="dl_tv_t"></h3>
+    <ol class="big"><li data-i18n="dl_t1"></li><li data-i18n="dl_t2"></li><li data-i18n="dl_t3"></li></ol>
+    <p data-i18n="dl_lg"></p>
+    <p data-i18n="dl_play"></p>
+  </section>
+
+  <section class="card" id="buy">
+    <h2 data-i18n="buy_title"></h2>
+    <p data-i18n="trial"></p>
+    <h3 data-i18n="devid_t"></h3>
+    <p data-i18n="devid"></p>
+    <p style="text-align:center">
+      <label for="device-id" data-i18n="devid_label"></label><br>
+      <input type="text" id="device-id" placeholder="XXXX-XXXX" maxlength="9" autocomplete="off" inputmode="text">
+    </p>
+    <div class="grid">
+      <div class="card price-card">
+        <h3 data-i18n="eg_t"></h3><div class="price">$2</div>
+        <p class="muted" data-i18n="once"></p>
+        <button class="btn buy-btn" type="button" data-region="egypt" data-i18n="buy_btn"></button>
+      </div>
+      <div class="card price-card">
+        <h3 data-i18n="intl_t"></h3><div class="price">$4</div>
+        <p class="muted" data-i18n="once"></p>
+        <button class="btn buy-btn" type="button" data-region="intl" data-i18n="buy_btn"></button>
+      </div>
+    </div>
+    <p data-i18n="buy_how"></p>
+    <div class="notice" id="buy-notice" role="status"></div>
+  </section>
+
+  <section id="faq">
+    <h2 data-i18n="faq_title"></h2>
+    <details><summary data-i18n="q1"></summary><p data-i18n="a1"></p></details>
+    <details><summary data-i18n="q2"></summary><p data-i18n="a2"></p></details>
+    <details><summary data-i18n="q3"></summary><p data-i18n="a3"></p></details>
+    <details><summary data-i18n="q4"></summary><p data-i18n="a4"></p></details>
+    <details><summary data-i18n="q5"></summary><p data-i18n="a5"></p></details>
+    <details><summary data-i18n="q6"></summary><p data-i18n="a6"></p></details>
+  </section>
+
+  <section class="card" id="support">
+    <h2 data-i18n="sup_title"></h2>
+    <p data-i18n="sup_text"></p>
+    <div class="cta" style="justify-content:flex-start">
+      <a class="btn wa" href="https://wa.me/201067546219" target="_blank" rel="noopener" data-i18n="sup_wa"></a>
+      <a class="btn alt" href="mailto:ehab2000eg@hotmail.com" data-i18n="sup_mail"></a>
+    </div>
+    <p class="muted">WhatsApp: 01067546219 · ehab2000eg@hotmail.com</p>
+  </section>
+
+  <footer>
+    <a href="terms.html" data-i18n="f_terms"></a>
+    <a href="refund.html" data-i18n="f_refund"></a>
+    <a href="privacy.html" data-i18n="f_privacy"></a>
+    <p data-i18n="f_dev"></p>
+  </footer>
+</div>
+
+<script>
+/* ===== Launch config: fill these two Creem checkout links after account approval.
+   APK file: copy ../noor-play-android/release/iptv-pro-max-1.4.8.apk to downloads/ at deploy. ===== */
+const CREEM_LINKS = { egypt: "", intl: "" };
+
+const T = {
+ar:{
+ nav_download:"التحميل",nav_buy:"الشراء",nav_faq:"أسئلة شائعة",nav_support:"الدعم",
+ hero_title:"كل اشتراكك في تطبيق واحد سهل",
+ hero_sub:"IPTV Pro Max مشغّل وسائط لأندرويد وشاشات Android TV وLG، بواجهة عربية وإنجليزية وتحكم كامل بالريموت. جرّبه مجانًا 7 أيام.",
+ hero_legal:"مشغّل قانوني فقط: لا يحتوي على أي قنوات أو أفلام أو مباريات مدمجة، ولا يبيع محتوى. تضيف بنفسك قائمة اشتراكك القانوني (Xtream أو M3U أو Stalker).",
+ hero_download:"⬇ حمّل التطبيق مجانًا",hero_buy:"اشترِ التفعيل",
+ how_title:"في 3 خطوات بس",
+ how1_t:"حمّل وثبّت",how1:"نزّل التطبيق على موبايلك أو شاشتك الأندرويد.",
+ how2_t:"ضيف اشتراكك",how2:"الصق بيانات Xtream أو رابط M3U الخاص باشتراكك، والتطبيق يتعرف عليها تلقائيًا.",
+ how3_t:"اتفرج واستمتع",how3:"قنواتك وأفلامك ومسلسلاتك مرتبة، بقصة وطاقم تمثيل وترجمة تختارها.",
+ feat_title:"إيه اللي هتلاقيه؟",
+ feat1:"قنوات مباشرة وأفلام ومسلسلات من قائمتك أنت، بتصنيفات وبحث سريع بالعربي والإنجليزي",
+ feat2:"قصة العمل وصور الممثلين، واضغط على أي ممثل لتشاهد أعماله الأخرى داخل قائمتك",
+ feat3:"ترجمات متعددة اللغات تختارها بنفسك من قائمة الترجمة",
+ feat4:"جدول مباريات: الدوري المصري والسعودي وأبطال أفريقيا والكونفدرالية وأبطال آسيا والمباريات العالمية (مواعيد ونتائج فقط، بدون بث)",
+ feat5:"التبديل بين عدة حسابات Xtream، مفضلة، استكمال المشاهدة من حيث وقفت، نسخ احتياطي مشفّر",
+ feat6:"تقديم وتأخير سهل بالريموت، وقائمة إعدادات واضحة تحت شريط الوقت",
+ dl_title:"⬇ تحميل التطبيق",
+ dl_android:"نسخة أندرويد (موبايل + Android TV) — الإصدار 1.4.8:",
+ dl_btn:"حمّل IPTV Pro Max 1.4.8 (APK)",
+ dl_meta:"حجم الملف حوالي 6.4 ميجا · يعمل على أندرويد 5 أو أحدث",
+ dl_phone_t:"التثبيت على الموبايل",
+ dl_p1:"اضغط زر التحميل وانتظر اكتمال التنزيل.",
+ dl_p2:"افتح الملف، ولو ظهرت رسالة «تثبيت تطبيقات غير معروفة» اضغط «السماح» لهذا المتصفح مرة واحدة.",
+ dl_p3:"اضغط «تثبيت» ثم «فتح»، واختر لغتك العربية أو الإنجليزية.",
+ dl_tv_t:"التثبيت على شاشة Android TV",
+ dl_t1:"حمّل الملف على موبايلك أو الكمبيوتر وانقله للشاشة بفلاشة USB، أو افتح هذا الموقع من متصفح الشاشة.",
+ dl_t2:"من مدير ملفات الشاشة افتح ملف iptv-pro-max-1.4.8.apk واضغط «تثبيت» (اسمح بالتثبيت من مصادر غير معروفة لو طُلب منك).",
+ dl_t3:"افتح التطبيق من قائمة التطبيقات، وكل التحكم بالريموت: OK لعرض القوائم، والأسهم للتقديم والتأخير.",
+ dl_lg:"📺 شاشات LG: نسخة LG webOS قادمة قريبًا على متجر LG الرسمي — تابعنا أو كلّمنا واتساب وسنخبرك عند نزولها.",
+ dl_play:"نسخة Google Play قادمة أيضًا بتجربة 14 يومًا.",
+ buy_title:"💳 الشراء والتفعيل مدى الحياة",
+ trial:"التجربة مجانية 7 أيام من أول تشغيل، وبعدها تفعيل مدى الحياة بدفعة واحدة فقط — بدون اشتراك شهري. التفعيل لجهاز واحد.",
+ devid_t:"قبل الدفع: رقم جهازك",
+ devid:"افتح التطبيق على الجهاز الذي تريد تفعيله، وستجد «رقم الجهاز» في شاشة التفعيل أو الإعدادات بصيغة XXXX-XXXX. اكتبه هنا حتى يرتبط كود التفعيل بجهازك ويصلك فورًا بعد الدفع.",
+ devid_label:"رقم الجهاز (XXXX-XXXX):",
+ eg_t:"🇪🇬 مصر",intl_t:"🌍 السعودية وباقي الدول",once:"دفعة واحدة · مدى الحياة · جهاز واحد",
+ buy_btn:"ادفع بالبطاقة الآن",
+ buy_how:"الدفع آمن بالفيزا أو الماستركارد عبر Creem. بعد إتمام الدفع يتفعّل التطبيق على جهازك مباشرة، ويصلك كود التفعيل أيضًا على بريدك. السعر يُحدَّد حسب دولة المشتري.",
+ buy_soon:"الدفع بالبطاقة سيُفتح قريبًا جدًا. للشراء الآن كلّمنا واتساب على 01067546219 وسنفعّل لك جهازك مباشرة.",
+ buy_need_id:"من فضلك اكتب رقم جهازك أولًا بصيغة XXXX-XXXX (تجده في شاشة التفعيل داخل التطبيق).",
+ faq_title:"أسئلة شائعة",
+ q1:"هل التطبيق يحتوي على قنوات أو أفلام؟",
+ a1:"لا. IPTV Pro Max مشغّل فقط ولا يحتوي أي محتوى مدمج ولا يبيع اشتراكات قنوات. أنت تضيف قائمة اشتراكك القانوني بنفسك (Xtream أو M3U أو Stalker/MAG أو رابط بث).",
+ q2:"إزاي أضيف اشتراكي؟",
+ a2:"من «قوائمي» داخل التطبيق اختر إضافة Xtream واكتب الهوست واسم المستخدم وكلمة المرور، أو الصق بياناتك كلها مرة واحدة والتطبيق يتعرف عليها. يمكنك إضافة أكثر من حساب والتبديل بينهم.",
+ q3:"التجربة المجانية مدتها قد إيه؟",
+ a3:"7 أيام من أول تشغيل لنسخة التحميل المباشر ونسخة LG، و14 يومًا لنسخة Google Play. بعد انتهائها تحتاج كود تفعيل مدى الحياة لجهازك.",
+ q4:"دفعت، إزاي يتفعّل التطبيق؟",
+ a4:"لو كتبت رقم جهازك قبل الدفع، يتفعّل التطبيق تلقائيًا فور إتمام الدفع، ويصلك الكود على بريدك أيضًا لإدخاله يدويًا من شاشة التفعيل عند الحاجة.",
+ q5:"التفعيل لجهاز واحد ولا كل أجهزتي؟",
+ a5:"كل كود تفعيل مرتبط بجهاز واحد (رقم الجهاز الذي كتبته). لو عندك شاشة وموبايل، تحتاج كودًا لكل جهاز.",
+ q6:"حصلت مشكلة، أكلم مين؟",
+ a6:"كلّمنا واتساب على 01067546219 أو بريد ehab2000eg@hotmail.com وسنساعدك. ولو الكود لم يصلك أو لم يعمل ولم نصلحه خلال 3 أيام عمل، تسترد فلوسك كاملة حسب سياسة الاسترداد.",
+ sup_title:"محتاج مساعدة؟",
+ sup_text:"فريق الدعم يرد بالعربي والإنجليزي. لا ترسل كلمة مرور اشتراكك لأي أحد — لن نطلبها منك أبدًا.",
+ sup_wa:"💬 كلّمنا واتساب",sup_mail:"✉ راسلنا بالبريد",
+ f_terms:"الشروط والأحكام",f_refund:"سياسة الاسترداد",f_privacy:"سياسة الخصوصية",
+ f_dev:"المطوّر: إيهاب دويدار · © 2026 IPTV Pro Max"
+},
+en:{
+ nav_download:"Download",nav_buy:"Buy",nav_faq:"FAQ",nav_support:"Support",
+ hero_title:"Your whole subscription in one easy app",
+ hero_sub:"IPTV Pro Max is a media player for Android, Android TV and LG TVs, with Arabic/English interface and full remote control. Try it free for 7 days.",
+ hero_legal:"Legal player only: it contains no embedded channels, movies or matches and sells no content. You add your own legal playlist subscription (Xtream, M3U or Stalker).",
+ hero_download:"⬇ Download free",hero_buy:"Buy activation",
+ how_title:"Just 3 steps",
+ how1_t:"Download & install",how1:"Get the app on your phone or Android TV.",
+ how2_t:"Add your subscription",how2:"Paste your Xtream details or M3U link — the app detects them automatically.",
+ how3_t:"Watch & enjoy",how3:"Your channels, movies and series, organized with story, cast and subtitles you choose.",
+ feat_title:"What you get",
+ feat1:"Live TV, movies and series from your own playlist, with categories and fast Arabic/English search",
+ feat2:"Story and cast photos — tap any actor to see their other works inside your playlist",
+ feat3:"Multi-language subtitles you choose yourself from the subtitle menu",
+ feat4:"Match fixtures: Egyptian & Saudi leagues, CAF Champions League & Confederation Cup, AFC Champions League Elite and major world matches (fixtures/results only, no streaming)",
+ feat5:"Switch between multiple Xtream accounts, favorites, resume where you stopped, encrypted backup",
+ feat6:"Easy seek with the remote and a clear settings row under the timeline",
+ dl_title:"⬇ Download the app",
+ dl_android:"Android version (phone + Android TV) — version 1.4.8:",
+ dl_btn:"Download IPTV Pro Max 1.4.8 (APK)",
+ dl_meta:"File size about 6.4 MB · Works on Android 5 or newer",
+ dl_phone_t:"Install on your phone",
+ dl_p1:"Tap the download button and wait for the download to finish.",
+ dl_p2:"Open the file. If you see “Install unknown apps”, allow it for your browser once.",
+ dl_p3:"Tap “Install”, then “Open”, and choose Arabic or English.",
+ dl_tv_t:"Install on Android TV",
+ dl_t1:"Download the file to your phone or computer and copy it to the TV with a USB stick, or open this site in the TV browser.",
+ dl_t2:"In the TV file manager open iptv-pro-max-1.4.8.apk and tap “Install” (allow unknown sources if asked).",
+ dl_t3:"Open the app from the apps list. Everything works with the remote: OK shows the menus, Left/Right seek.",
+ dl_lg:"📺 LG TVs: the LG webOS version is coming soon to the official LG Content Store — message us on WhatsApp and we will tell you when it is live.",
+ dl_play:"A Google Play version is also coming, with a 14-day trial.",
+ buy_title:"💳 Buy lifetime activation",
+ trial:"Free 7-day trial from first launch, then lifetime activation with a single payment — no monthly subscription. Activation is for one device.",
+ devid_t:"Before paying: your Device ID",
+ devid:"Open the app on the device you want to activate. Your Device ID is on the activation screen or in Settings, in the format XXXX-XXXX. Type it here so your activation code is bound to your device and delivered immediately after payment.",
+ devid_label:"Device ID (XXXX-XXXX):",
+ eg_t:"🇪🇬 Egypt",intl_t:"🌍 Saudi Arabia & other countries",once:"One-time payment · Lifetime · One device",
+ buy_btn:"Pay by card now",
+ buy_how:"Secure Visa/Mastercard payment via Creem. After payment the app activates on your device immediately, and your code is also emailed to you. Price depends on the buyer's country.",
+ buy_soon:"Card payment opens very soon. To buy now, message us on WhatsApp +20 106 754 6219 and we will activate your device right away.",
+ buy_need_id:"Please type your Device ID first, in the format XXXX-XXXX (you will find it on the activation screen inside the app).",
+ faq_title:"Frequently asked questions",
+ q1:"Does the app include channels or movies?",
+ a1:"No. IPTV Pro Max is a player only, with no embedded content and no channel subscriptions for sale. You add your own legal playlist (Xtream, M3U, Stalker/MAG or a stream URL).",
+ q2:"How do I add my subscription?",
+ a2:"In “My Playlists” choose Add Xtream and enter host, username and password — or paste all your details at once and the app detects them. You can add several accounts and switch between them.",
+ q3:"How long is the free trial?",
+ a3:"7 days from first launch for the direct download and LG versions, and 14 days for Google Play. After that you need a lifetime activation code for your device.",
+ q4:"I paid — how does activation work?",
+ a4:"If you entered your Device ID before paying, the app activates automatically right after payment. Your code is also emailed to you to enter manually on the activation screen if needed.",
+ q5:"Is activation for one device or all my devices?",
+ a5:"Each code is bound to one device (the Device ID you entered). A TV and a phone each need their own code.",
+ q6:"Something went wrong — who do I contact?",
+ a6:"Message us on WhatsApp +20 106 754 6219 or email ehab2000eg@hotmail.com. If your code never arrives or does not work and we cannot fix it within 3 business days, you get a full refund under our refund policy.",
+ sup_title:"Need help?",
+ sup_text:"Support replies in Arabic and English. Never send your subscription password to anyone — we will never ask for it.",
+ sup_wa:"💬 Chat on WhatsApp",sup_mail:"✉ Email us",
+ f_terms:"Terms & Conditions",f_refund:"Refund Policy",f_privacy:"Privacy Policy",
+ f_dev:"Developer: Ehab Dowidar · © 2026 IPTV Pro Max"
+}};
+
+let lang = localStorage.getItem("iptv-lang") || "ar";
+function apply(l){
+  lang = (l==="en") ? "en" : "ar";
+  localStorage.setItem("iptv-lang", lang);
+  document.documentElement.lang = lang;
+  document.documentElement.dir = (lang==="ar") ? "rtl" : "ltr";
+  document.querySelectorAll("[data-i18n]").forEach(el=>{
+    const k = el.getAttribute("data-i18n");
+    if (T[lang][k]) el.textContent = T[lang][k];
+  });
+  document.getElementById("btn-ar").classList.toggle("on", lang==="ar");
+  document.getElementById("btn-en").classList.toggle("on", lang==="en");
+}
+document.getElementById("btn-ar").onclick = ()=>apply("ar");
+document.getElementById("btn-en").onclick = ()=>apply("en");
+apply(lang);
+
+const idInput = document.getElementById("device-id");
+idInput.addEventListener("input", ()=>{
+  let v = idInput.value.toUpperCase().replace(/[^A-Z0-9]/g,"").slice(0,8);
+  idInput.value = v.length>4 ? v.slice(0,4)+"-"+v.slice(4) : v;
+});
+document.querySelectorAll(".buy-btn").forEach(btn=>{
+  btn.onclick = ()=>{
+    const notice = document.getElementById("buy-notice");
+    const id = idInput.value.trim();
+    if (!/^[A-Z0-9]{4}-[A-Z0-9]{4}$/.test(id)){
+      notice.textContent = T[lang].buy_need_id;
+      notice.style.display = "block";
+      idInput.focus();
+      return;
+    }
+    const link = CREEM_LINKS[btn.dataset.region];
+    if (link){
+      const sep = link.includes("?") ? "&" : "?";
+      window.location.href = link + sep + "device_id=" + encodeURIComponent(id);
+    } else {
+      notice.textContent = T[lang].buy_soon;
+      notice.style.display = "block";
+    }
+  };
+});
+</script>
+</body>
+</html>
