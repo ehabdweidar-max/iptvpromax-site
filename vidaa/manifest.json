@@ -1,0 +1,29 @@
+{
+  "name": "IPTV Pro Max",
+  "short_name": "IPTV Pro Max",
+  "version": "1.0.1",
+  "description": "Legal IPTV player for your own Xtream/M3U playlist. No built-in channels or content. Global edition: 10 interface languages, global leagues only, 7-day free trial, then lifetime activation: $2 in Egypt (card or manual InstaPay in EGP) and $4 elsewhere.",
+  "vendor": "Ehab Dweidar",
+  "homepage": "https://iptvpromax.app/",
+  "privacy": "https://iptvpromax.app/privacy.html",
+  "support_email": "ehab2000eg@hotmail.com",
+  "platform": "Hisense VIDAA (HTML5 hosted web app)",
+  "entry": "index.html",
+  "resolution": "1920x1080",
+  "icon": "assets/largeIcon.png",
+  "languages": [
+    "en",
+    "ar",
+    "de",
+    "fr",
+    "es",
+    "pt",
+    "tr",
+    "it",
+    "nl",
+    "pl"
+  ],
+  "trial_days": 7,
+  "price_usd_lifetime_egypt": 2,
+  "price_usd_lifetime_rest_of_world": 4
+}

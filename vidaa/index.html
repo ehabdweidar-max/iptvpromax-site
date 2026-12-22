@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>IPTV Pro Max — Hisense VIDAA</title>
+<link rel="icon" href="assets/icon.png">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<div id="app">
+  <aside id="sidebar">
+    <div class="brand">IPTV Pro Max</div>
+    <div id="trialLine" class="trial"></div>
+    <nav id="menu"></nav>
+    <div class="clock" id="clock"></div>
+  </aside>
+  <main id="content" tabindex="-1"></main>
+</div>
+<div id="playerWrap" class="hidden">
+  <video id="video" autoplay></video>
+  <div id="chrome" class="hidden">
+    <div id="pTitle"></div>
+    <!-- v1.0.3: timeline above the buttons row; Down from the timeline
+         reaches the buttons (subtitles/audio/...), Up returns. -->
+    <div id="timeline" class="focusable" role="slider" aria-label="Seek">
+      <div id="tlFill"></div><div id="tlKnob"></div>
+    </div>
+    <div id="pTime"></div>
+    <div id="pBtns">
+      <button class="focusable pbtn" id="btnPlay">⏯</button>
+      <button class="focusable pbtn" id="btnBack10">-10s</button>
+      <button class="focusable pbtn" id="btnFwd10">+10s</button>
+      <button class="focusable pbtn" id="btnSubs"></button>
+      <button class="focusable pbtn" id="btnAudio"></button>
+      <button class="focusable pbtn" id="btnClose"></button>
+    </div>
+    <div id="trackPanel" class="hidden"></div>
+  </div>
+  <div id="seekReadout" class="hidden"></div>
+  <div id="pMsg"></div>
+</div>
+<div id="toast" class="hidden"></div>
+<script src="js/hls.min.js"></script>
+<script src="js/secret.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
