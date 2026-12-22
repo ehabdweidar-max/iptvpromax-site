@@ -145,6 +145,27 @@ c.onclick=function(){var src=c.dataset.src,i=+c.dataset.i;
 var it=src==='resume'?getResume()[i]:src==='fav'?getFavs()[i]:state.items[i];
 if(it)openItem(it);};});}
 /* ---- Playlists ---- */
+
+/* Link correction (parity with Android 1.4.13): accept schemeless links,
+   fix https:/host and //host, strip quotes/brackets, and auto-correct
+   scheme/port mismatch (https://host:80 -> http, http://host:443 -> https). */
+function normalizeUrl(u){u=String(u||'').trim().replace(/^[\s"'<(\[]+/,'').replace(/[\s"'>)\]]+$/,'');
+if(!u)return u;
+u=u.replace(/^(https?):\/(?=[^\/])/i,'$1://');
+if(/^\/\//.test(u))u='http:'+u;
+if(!/^https?:\/\//i.test(u))u='http://'+u;
+var m=u.match(/^(https?):\/\/([^\/:?#]+)(?::(\d+))?([\/?#].*)?$/i);
+if(m){var scheme=m[1].toLowerCase(),host=m[2],port=m[3]?+m[3]:0,rest=m[4]||'';
+if(scheme==='https'&&port===80){scheme='http';port=0;}
+else if(scheme==='http'&&port===443){scheme='https';port=0;}
+else if((scheme==='http'&&port===80)||(scheme==='https'&&port===443))port=0;
+u=scheme+'://'+host+(port?':'+port:'')+rest;}
+return u;}
+function xtreamFromLink(u){var m=String(u||'').match(/^(.+?)\/(?:get|player_api)\.php\?(.+)$/i);if(!m)return null;
+var q={};m[2].split('&').forEach(function(kv){var p=kv.split('=');try{q[p[0]]=decodeURIComponent(p.slice(1).join('=')||'');}catch(e){q[p[0]]=p.slice(1).join('=')||'';}});
+if(!q.username)return null;
+return{type:'xtream',host:normalizeUrl(m[1]),user:q.username,pass:q.password||''};}
+
 function renderPlaylists(){var h='<h1>'+esc(t('playlists'))+'</h1>';
 state.playlists.forEach(function(p){var isAct=activePl()&&p.id===activePl().id;
 h+='<div class="row" style="margin-bottom:12px"><button class="focusable btn'+(isAct?' plActive':'')+'" data-act="'+esc(p.id)+'">'+esc(p.name)+' ('+esc(p.type)+') '+(isAct?'<span class="plBadge">'+esc(t('activeNow'))+'</span>':'<span class="plHint">'+esc(t('tapActivate'))+'</span>')+'</button><button class="focusable btn" data-del="'+esc(p.id)+'">'+esc(t('del'))+'</button></div>';});
@@ -168,22 +189,23 @@ document.getElementById('paste').addEventListener('change',function(){parsePaste
 document.getElementById('saveXt').onclick=function(){
 var host=val('plHost').replace(/\/+$/,''),user=val('plUser'),pass=val('plPass');
 if(!host||!user){toast(t('err'));return;}
-if(!/^https?:\/\//.test(host))host='http://'+host;
+host=normalizeUrl(host).replace(/\/+$/,'');
 addPlaylist({type:'xtream',name:val('plName')||host,host:host,user:user,pass:pass});};
-document.getElementById('saveM3u').onclick=function(){var u=val('m3uUrl');if(!u){toast(t('err'));return;}
+document.getElementById('saveM3u').onclick=function(){var u=normalizeUrl(val('m3uUrl'));if(!u){toast(t('err'));return;}
+var xt=xtreamFromLink(u);if(xt){xt.name=val('plName')||xt.host;addPlaylist(xt);return;}
 addPlaylist({type:'m3u',name:val('plName')||'M3U',url:u});};
 firstFocus();}
 function val(id){var e=document.getElementById(id);return e?e.value.trim():'';}
 function addPlaylist(p){p.id=newPlId();state.playlists.push(p);LS.set('playlists',state.playlists);activatePlaylist(p.id);toast('✓');show('home');}
 function parsePaste(txt){if(!txt)return;
-var m=txt.match(/(https?:\/\/[^\s]+?)\/(?:get|player_api)\.php\?([^\s]+)/);
+var m=txt.match(/((?:https?:\/\/)?[^\s]+?)\/(?:get|player_api)\.php\?([^\s]+)/);
 if(m){var q={};m[2].split('&').forEach(function(kv){var p=kv.split('=');q[p[0]]=decodeURIComponent(p[1]||'');});
-setVal('plHost',m[1]);setVal('plUser',q.username||'');setVal('plPass',q.password||'');return;}
+setVal('plHost',normalizeUrl(m[1]));setVal('plUser',q.username||'');setVal('plPass',q.password||'');return;}
 var host=(txt.match(/(?:host|server|السيرفر|الرابط)\s*[:：]\s*(\S+)/i)||[])[1];
 var user=(txt.match(/(?:username|user|اسم المستخدم|اليوزر)\s*[:：]\s*(\S+)/i)||[])[1];
 var pass=(txt.match(/(?:password|pass|كلمة السر|الباسورد)\s*[:：]\s*(\S+)/i)||[])[1];
 if(host)setVal('plHost',host);if(user)setVal('plUser',user);if(pass)setVal('plPass',pass);
-if(!host&&/^https?:\/\/\S+\.m3u8?(\?|$)/.test(txt.trim()))setVal('m3uUrl',txt.trim());}
+if(!host&&/\S+\.m3u8?(\?|$)/.test(txt.trim())&&!/\s/.test(txt.trim()))setVal('m3uUrl',normalizeUrl(txt.trim()));}
 function setVal(id,v){var e=document.getElementById(id);if(e)e.value=v;}
 /* ---- Data layer ---- */
 function xtUrl(pl,action,extra){return pl.host+'/player_api.php?username='+encodeURIComponent(pl.user)+'&password='+encodeURIComponent(pl.pass)+(action?'&action='+action:'')+(extra||'');}
@@ -241,14 +263,18 @@ return{kind:kind,id:String(id),name:s.name||s.title||'',img:s.stream_icon||s.cov
 url:pl.host+'/'+base+'/'+encodeURIComponent(pl.user)+'/'+encodeURIComponent(pl.pass)+'/'+id+'.'+ext,
 plot:s.plot||'',cast:s.cast||'',rating:s.rating||'',year:(s.releaseDate||s.releasedate||'').slice(0,4),added:s.added||0};}
 function loadM3u(pl){var key=pl.id+'_m3u';var mem=memGet(key);if(mem)return Promise.resolve(mem);
-return fetchText(pl.url).then(function(txt){var items=parseM3u(txt);memSet(key,items);return items;});}
-function parseM3u(txt){var lines=txt.split(/\r?\n/),out=[],cur=null;
+var url=normalizeUrl(pl.url);return fetchText(url).then(function(txt){var items=parseM3u(txt,url);memSet(key,items);return items;});}
+function parseM3u(txt,baseUrl){var lines=String(txt||'').split(/\r?\n/),out=[],cur=null;
+function attr(line,n){var m=line.match(new RegExp(n+'\s*=\s*"([^"]*)"'))||line.match(new RegExp(n+"\s*=\s*'([^']*)'"));return m?m[1]:'';}
+function resolve(u){if(!/^https?:\/\//i.test(u)&&baseUrl&&(/^[\/.]/.test(u)||!/^[^\/]+\.[^\/]+/.test(u))){
+try{return new URL(u,baseUrl).href;}catch(e){}}
+return normalizeUrl(u);}
 lines.forEach(function(line){line=line.trim();
-if(line.indexOf('#EXTINF')===0){var name=line.split(',').slice(1).join(',').trim();
-var logo=(line.match(/tvg-logo="([^"]*)"/)||[])[1]||'';
-var group=(line.match(/group-title="([^"]*)"/)||[])[1]||'';
-cur={name:name,img:logo,cat:group||'M3U'};}
-else if(cur&&line&&line[0]!=='#'){cur.url=line;
+if(line.indexOf('#EXTINF')===0){var name=line.split(',').slice(1).join(',').trim()||attr(line,'tvg-name');
+cur={name:name,img:attr(line,'tvg-logo'),cat:attr(line,'group-title')||'M3U'};}
+else if(line&&line[0]!=='#'){
+if(!cur)cur={name:'',img:'',cat:'M3U'};
+cur.url=resolve(line);if(!cur.name)cur.name=cur.url.split('/').pop()||'Channel';
 var g=(cur.cat+' '+cur.name).toLowerCase();
 cur.kind=/movie|film|vod|أفلام/.test(g)?'movie':/series|مسلسل/.test(g)?'series':'live';
 cur.id=cur.url;out.push(cur);cur=null;}});
