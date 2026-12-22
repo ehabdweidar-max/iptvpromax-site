@@ -1,0 +1,517 @@
+'use strict';
+/* IPTV Pro Max for Hisense VIDAA (global edition) - original legal player, no embedded content */
+var LS={get:function(k,d){try{var v=localStorage.getItem('ipm_'+k);return v?JSON.parse(v):d;}catch(e){return d;}},
+set:function(k,v){try{localStorage.setItem('ipm_'+k,JSON.stringify(v));}catch(e){}}};
+var lang=LS.get('lang','en');if(!['ar','en','de','fr','es','pt','tr','it','nl','pl'].includes(lang))lang='en';
+var STR={
+ar:{home:'الرئيسية',live:'القنوات',movies:'الأفلام',series:'المسلسلات',playlists:'قوائمي',matches:'المباريات',settings:'الإعدادات',fav:'المفضلة',cont:'استكمال المشاهدة',addXt:'إضافة إكستريم',addM3u:'إضافة M3U',paste:'لصق البيانات',host:'رابط السيرفر',user:'اسم المستخدم',pass:'كلمة السر',name:'الاسم',save:'حفظ',play:'تشغيل',loading:'جاري التحميل…',err:'حدث خطأ، تأكد من البيانات والإنترنت',empty:'لا توجد عناصر',trial:function(d){return 'التجربة المجانية: '+d+' يوم متبقي';},activated:'مفعّل مدى الحياة',expired:'انتهت التجربة المجانية',activate:'تفعيل بكود',code:'كود التفعيل',device:'رقم الجهاز',support:'الدعم الفني',subs:'الترجمة',audio:'الصوت',close:'إغلاق',noTracks:'لا توجد مسارات مدمجة',off:'إيقاف',search:'بحث',recent:'المضاف حديثًا',all:'الكل',cats:'التصنيفات',welcome:'أضف قائمتك من قسم قوائمي لتبدأ المشاهدة',legal:'مشغّل قانوني: المحتوى من اشتراكك الشخصي فقط',lang:'English',del:'حذف',story:'القصة',cast:'طاقم العمل',episodes:'الحلقات',addFav:'☆ مفضلة',remFav:'★ في المفضلة',activeNow:'● نشطة الآن',tapActivate:'اضغط OK للتفعيل',confirmDel:'تأكيد الحذف؟',blocked:'السيرفر حجب الطلبات مؤقتًا (حماية WAF) — انتظر قليلًا ثم حاول مرة واحدة',liveNow:'مباشر',scrubHint:'سهم لتحت للإعدادات',switched:'تم التفعيل'},
+en:{home:'Home',live:'Live TV',movies:'Movies',series:'Series',playlists:'My Playlists',matches:'Matches',settings:'Settings',fav:'Favorites',cont:'Continue Watching',addXt:'Add Xtream',addM3u:'Add M3U',paste:'Paste details',host:'Server URL',user:'Username',pass:'Password',name:'Name',save:'Save',play:'Play',loading:'Loading…',err:'Error, check details and internet',empty:'No items',trial:function(d){return 'Free trial: '+d+' days left';},activated:'Lifetime activated',expired:'Free trial ended',activate:'Activate with code',code:'Activation code',device:'Device ID',support:'Technical support',subs:'Subtitles',audio:'Audio',close:'Close',noTracks:'No embedded tracks',off:'Off',search:'Search',recent:'Recently Added',all:'All',cats:'Categories',welcome:'Add your playlist from My Playlists to start watching',legal:'Legal player: content comes from your own subscription only',lang:'العربية',del:'Delete',story:'Story',cast:'Cast',episodes:'Episodes',addFav:'☆ Favorite',remFav:'★ Favorited',activeNow:'● Active now',tapActivate:'Press OK to activate',confirmDel:'Confirm delete?',blocked:'Server temporarily blocked requests (WAF) — wait a bit, then try once',liveNow:'Live',scrubHint:'Down for settings',switched:'Activated'}};
+STR.de={home:'Start',live:'Live-TV',movies:'Filme',series:'Serien',playlists:'Meine Playlists',matches:'Spiele',settings:'Einstellungen',fav:'Favoriten',cont:'Weiter ansehen',addXt:'Xtream hinzufügen',addM3u:'M3U hinzufügen',paste:'Daten einfügen',host:'Server-URL',user:'Benutzername',pass:'Passwort',name:'Name',save:'Speichern',play:'Abspielen',loading:'Lädt…',err:'Fehler, Daten und Internet prüfen',empty:'Keine Einträge',trial:function(d){return 'Kostenlose Testphase: '+d+' Tage übrig';},activated:'Lebenslang aktiviert',expired:'Testphase beendet',activate:'Mit Code aktivieren',code:'Aktivierungscode',device:'Geräte-ID',support:'Technischer Support',subs:'Untertitel',audio:'Audio',close:'Schließen',noTracks:'Keine eingebetteten Spuren',off:'Aus',search:'Suche',recent:'Zuletzt hinzugefügt',all:'Alle',cats:'Kategorien',welcome:'Fügen Sie Ihre Playlist hinzu, um zu starten',legal:'Legaler Player: Inhalte nur aus Ihrem eigenen Abo',lang:'Sprache',del:'Löschen',story:'Handlung',cast:'Besetzung',episodes:'Folgen',addFav:'☆ Favorit',remFav:'★ Favorit',activeNow:'● Aktiv',tapActivate:'Klicken zum Aktivieren',confirmDel:'Löschen bestätigen?',blocked:'Server hat Anfragen vorübergehend blockiert (WAF) — kurz warten, dann einmal versuchen',liveNow:'Live',scrubHint:'Pfeil runter für Einstellungen',switched:'Aktiviert'};
+STR.fr={home:'Accueil',live:'TV en direct',movies:'Films',series:'Séries',playlists:'Mes playlists',matches:'Matchs',settings:'Paramètres',fav:'Favoris',cont:'Continuer',addXt:'Ajouter Xtream',addM3u:'Ajouter M3U',paste:'Coller les infos',host:'URL du serveur',user:"Nom d'utilisateur",pass:'Mot de passe',name:'Nom',save:'Enregistrer',play:'Lire',loading:'Chargement…',err:'Erreur, vérifiez les infos et internet',empty:'Aucun élément',trial:function(d){return 'Essai gratuit : '+d+' jours restants';},activated:'Activé à vie',expired:'Essai terminé',activate:'Activer avec un code',code:"Code d'activation",device:"ID de l'appareil",support:'Support technique',subs:'Sous-titres',audio:'Audio',close:'Fermer',noTracks:'Aucune piste intégrée',off:'Désactivé',search:'Recherche',recent:'Récemment ajoutés',all:'Tout',cats:'Catégories',welcome:'Ajoutez votre playlist pour commencer',legal:'Lecteur légal : contenu de votre propre abonnement uniquement',lang:'Langue',del:'Supprimer',story:'Synopsis',cast:'Casting',episodes:'Épisodes',addFav:'☆ Favori',remFav:'★ Favori',activeNow:'● Actif',tapActivate:'Cliquer pour activer',confirmDel:'Confirmer la suppression ?',blocked:'Serveur temporairement bloqué (WAF) — attendez puis réessayez une fois',liveNow:'Direct',scrubHint:'Flèche bas pour les paramètres',switched:'Activé'};
+STR.es={home:'Inicio',live:'TV en vivo',movies:'Películas',series:'Series',playlists:'Mis listas',matches:'Partidos',settings:'Ajustes',fav:'Favoritos',cont:'Seguir viendo',addXt:'Añadir Xtream',addM3u:'Añadir M3U',paste:'Pegar datos',host:'URL del servidor',user:'Usuario',pass:'Contraseña',name:'Nombre',save:'Guardar',play:'Reproducir',loading:'Cargando…',err:'Error, revisa los datos e internet',empty:'Sin elementos',trial:function(d){return 'Prueba gratuita: quedan '+d+' días';},activated:'Activado de por vida',expired:'Prueba terminada',activate:'Activar con código',code:'Código de activación',device:'ID del dispositivo',support:'Soporte técnico',subs:'Subtítulos',audio:'Audio',close:'Cerrar',noTracks:'Sin pistas integradas',off:'Apagado',search:'Buscar',recent:'Añadidos recientemente',all:'Todo',cats:'Categorías',welcome:'Añade tu lista para empezar',legal:'Reproductor legal: contenido solo de tu suscripción',lang:'Idioma',del:'Eliminar',story:'Sinopsis',cast:'Reparto',episodes:'Episodios',addFav:'☆ Favorito',remFav:'★ Favorito',activeNow:'● Activa',tapActivate:'Clic para activar',confirmDel:'¿Confirmar eliminación?',blocked:'Servidor bloqueó temporalmente (WAF) — espera e intenta una vez',liveNow:'En vivo',scrubHint:'Flecha abajo para ajustes',switched:'Activado'};
+STR.pt={home:'Início',live:'TV ao vivo',movies:'Filmes',series:'Séries',playlists:'Minhas listas',matches:'Jogos',settings:'Definições',fav:'Favoritos',cont:'Continuar a ver',addXt:'Adicionar Xtream',addM3u:'Adicionar M3U',paste:'Colar dados',host:'URL do servidor',user:'Utilizador',pass:'Palavra-passe',name:'Nome',save:'Guardar',play:'Reproduzir',loading:'A carregar…',err:'Erro, verifique os dados e a internet',empty:'Sem itens',trial:function(d){return 'Teste gratuito: restam '+d+' dias';},activated:'Ativado para sempre',expired:'Teste terminado',activate:'Ativar com código',code:'Código de ativação',device:'ID do dispositivo',support:'Suporte técnico',subs:'Legendas',audio:'Áudio',close:'Fechar',noTracks:'Sem faixas incorporadas',off:'Desligado',search:'Pesquisar',recent:'Adicionados recentemente',all:'Tudo',cats:'Categorias',welcome:'Adicione a sua lista para começar',legal:'Leitor legal: conteúdo apenas da sua assinatura',lang:'Idioma',del:'Eliminar',story:'Sinopse',cast:'Elenco',episodes:'Episódios',addFav:'☆ Favorito',remFav:'★ Favorito',activeNow:'● Ativa',tapActivate:'Clique para ativar',confirmDel:'Confirmar eliminação?',blocked:'Servidor bloqueou temporariamente (WAF) — aguarde e tente uma vez',liveNow:'Ao vivo',scrubHint:'Seta para baixo para definições',switched:'Ativado'};
+STR.tr={home:'Ana Sayfa',live:'Canlı TV',movies:'Filmler',series:'Diziler',playlists:'Listelerim',matches:'Maçlar',settings:'Ayarlar',fav:'Favoriler',cont:'İzlemeye Devam Et',addXt:'Xtream Ekle',addM3u:'M3U Ekle',paste:'Bilgileri Yapıştır',host:'Sunucu URL',user:'Kullanıcı Adı',pass:'Şifre',name:'Ad',save:'Kaydet',play:'Oynat',loading:'Yükleniyor…',err:'Hata, bilgileri ve interneti kontrol edin',empty:'Öğe yok',trial:function(d){return 'Ücretsiz deneme: '+d+' gün kaldı';},activated:'Ömür boyu etkin',expired:'Deneme bitti',activate:'Kodla Etkinleştir',code:'Etkinleştirme Kodu',device:'Cihaz Kimliği',support:'Teknik Destek',subs:'Altyazı',audio:'Ses',close:'Kapat',noTracks:'Gömülü parça yok',off:'Kapalı',search:'Ara',recent:'Son Eklenenler',all:'Tümü',cats:'Kategoriler',welcome:'Başlamak için listenizi ekleyin',legal:'Yasal oynatıcı: içerik yalnızca kendi aboneliğinizden',lang:'Dil',del:'Sil',story:'Konu',cast:'Oyuncular',episodes:'Bölümler',addFav:'☆ Favori',remFav:'★ Favorilerde',activeNow:'● Aktif',tapActivate:'Etkinleştirmek için tıklayın',confirmDel:'Silme onaylansın mı?',blocked:'Sunucu istekleri geçici olarak engelledi (WAF) — bekleyip bir kez deneyin',liveNow:'Canlı',scrubHint:'Ayarlar için aşağı ok',switched:'Etkinleştirildi'};
+STR.it={home:'Home',live:'TV in diretta',movies:'Film',series:'Serie',playlists:'Le mie playlist',matches:'Partite',settings:'Impostazioni',fav:'Preferiti',cont:'Continua a guardare',addXt:'Aggiungi Xtream',addM3u:'Aggiungi M3U',paste:'Incolla dati',host:'URL server',user:'Nome utente',pass:'Password',name:'Nome',save:'Salva',play:'Riproduci',loading:'Caricamento…',err:'Errore, controlla dati e internet',empty:'Nessun elemento',trial:function(d){return 'Prova gratuita: '+d+' giorni rimasti';},activated:'Attivato a vita',expired:'Prova terminata',activate:'Attiva con codice',code:'Codice di attivazione',device:'ID dispositivo',support:'Supporto tecnico',subs:'Sottotitoli',audio:'Audio',close:'Chiudi',noTracks:'Nessuna traccia incorporata',off:'Disattivato',search:'Cerca',recent:'Aggiunti di recente',all:'Tutti',cats:'Categorie',welcome:'Aggiungi la tua playlist per iniziare',legal:'Player legale: contenuti solo dal tuo abbonamento',lang:'Lingua',del:'Elimina',story:'Trama',cast:'Cast',episodes:'Episodi',addFav:'☆ Preferito',remFav:'★ Preferito',activeNow:'● Attiva',tapActivate:'Clicca per attivare',confirmDel:'Confermare eliminazione?',blocked:'Server temporaneamente bloccato (WAF) — attendi e riprova una volta',liveNow:'Diretta',scrubHint:'Freccia giù per impostazioni',switched:'Attivato'};
+STR.nl={home:'Home',live:'Live tv',movies:'Films',series:'Series',playlists:'Mijn afspeellijsten',matches:'Wedstrijden',settings:'Instellingen',fav:'Favorieten',cont:'Verder kijken',addXt:'Xtream toevoegen',addM3u:'M3U toevoegen',paste:'Gegevens plakken',host:'Server-URL',user:'Gebruikersnaam',pass:'Wachtwoord',name:'Naam',save:'Opslaan',play:'Afspelen',loading:'Laden…',err:'Fout, controleer gegevens en internet',empty:'Geen items',trial:function(d){return 'Gratis proef: nog '+d+' dagen';},activated:'Levenslang geactiveerd',expired:'Proefperiode beëindigd',activate:'Activeren met code',code:'Activeringscode',device:'Apparaat-ID',support:'Technische ondersteuning',subs:'Ondertiteling',audio:'Audio',close:'Sluiten',noTracks:'Geen ingebedde tracks',off:'Uit',search:'Zoeken',recent:'Recent toegevoegd',all:'Alles',cats:'Categorieën',welcome:'Voeg je afspeellijst toe om te beginnen',legal:'Legale speler: inhoud alleen van je eigen abonnement',lang:'Taal',del:'Verwijderen',story:'Verhaal',cast:'Cast',episodes:'Afleveringen',addFav:'☆ Favoriet',remFav:'★ Favoriet',activeNow:'● Actief',tapActivate:'Klik om te activeren',confirmDel:'Verwijderen bevestigen?',blocked:'Server blokkeerde tijdelijk (WAF) — wacht en probeer één keer',liveNow:'Live',scrubHint:'Pijl omlaag voor instellingen',switched:'Geactiveerd'};
+STR.pl={home:'Start',live:'TV na żywo',movies:'Filmy',series:'Seriale',playlists:'Moje playlisty',matches:'Mecze',settings:'Ustawienia',fav:'Ulubione',cont:'Kontynuuj oglądanie',addXt:'Dodaj Xtream',addM3u:'Dodaj M3U',paste:'Wklej dane',host:'URL serwera',user:'Nazwa użytkownika',pass:'Hasło',name:'Nazwa',save:'Zapisz',play:'Odtwórz',loading:'Ładowanie…',err:'Błąd, sprawdź dane i internet',empty:'Brak elementów',trial:function(d){return 'Bezpłatny okres próbny: pozostało '+d+' dni';},activated:'Aktywowano dożywotnio',expired:'Okres próbny zakończony',activate:'Aktywuj kodem',code:'Kod aktywacyjny',device:'ID urządzenia',support:'Wsparcie techniczne',subs:'Napisy',audio:'Audio',close:'Zamknij',noTracks:'Brak wbudowanych ścieżek',off:'Wył.',search:'Szukaj',recent:'Ostatnio dodane',all:'Wszystko',cats:'Kategorie',welcome:'Dodaj swoją playlistę, aby zacząć',legal:'Legalny odtwarzacz: treści tylko z własnej subskrypcji',lang:'Język',del:'Usuń',story:'Fabuła',cast:'Obsada',episodes:'Odcinki',addFav:'☆ Ulubione',remFav:'★ W ulubionych',activeNow:'● Aktywna',tapActivate:'Kliknij, aby aktywować',confirmDel:'Potwierdzić usunięcie?',blocked:'Serwer tymczasowo zablokował (WAF) — poczekaj i spróbuj raz',liveNow:'Na żywo',scrubHint:'Strzałka w dół — ustawienia',switched:'Aktywowano'};
+var LANGS=[['en','English'],['ar','العربية'],['de','Deutsch'],['fr','Français'],['es','Español'],['pt','Português'],['tr','Türkçe'],['it','Italiano'],['nl','Nederlands'],['pl','Polski']];
+
+function t(k){return (STR[lang]&&STR[lang][k])||STR.en[k]||k;}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+var content=document.getElementById('content');
+var state={screen:'home',playlists:LS.get('playlists',[]),activeId:LS.get('activeId',null),cache:{},kind:'live',cat:null,items:[],browseToken:0,gridToken:0,selCat:null};
+/* ---- Playlist identity: stable id per playlist; favorites/resume/cache keyed by it ---- */
+function newPlId(){return 'pl_'+Date.now().toString(36)+'_'+Math.floor(Math.random()*1e6).toString(36);}
+function ensurePlaylistIds(){var changed=false;
+state.playlists.forEach(function(pl,i){if(!pl.id){pl.id=newPlId()+'_'+i;changed=true;}});
+if(changed)LS.set('playlists',state.playlists);
+if(!state.playlists.some(function(pl){return pl.id===state.activeId;})){
+var legacyIdx=LS.get('active',0);
+state.activeId=state.playlists[legacyIdx]?state.playlists[legacyIdx].id:(state.playlists[0]?state.playlists[0].id:null);
+if(state.activeId)LS.set('activeId',state.activeId);}
+/* one-time migration of pre-v1.0.2 global favorites/resume to the active playlist */
+var ap=activePl();
+if(ap){if(LS.get('favs_'+ap.id,null)===null&&LS.get('favs',[]).length)LS.set('favs_'+ap.id,LS.get('favs',[]));
+if(LS.get('resume_'+ap.id,null)===null&&LS.get('resume',[]).length)LS.set('resume_'+ap.id,LS.get('resume',[]));}}
+function activePl(){for(var i=0;i<state.playlists.length;i++)if(state.playlists[i].id===state.activeId)return state.playlists[i];return state.playlists[0]||null;}
+function plKey(kind,pl){pl=pl||activePl();return pl?kind+'_'+pl.id:kind;}
+function getFavs(){return LS.get(plKey('favs'),[]);}
+function setFavs(v){LS.set(plKey('favs'),v);}
+function isLiveItem(it){if(!it)return false;if(it.kind)return it.kind==='live';
+var u=(it.url||'').split('?')[0].toLowerCase();
+if(u.indexOf('/movie/')>=0||u.indexOf('/series/')>=0)return false;
+return u.indexOf('/live/')>=0||/\.(m3u8|ts)$/.test(u);}
+/* 1.0.4: live channels never resume; strip any stored position
+   (entry stays as recently-watched with pos 0). */
+function getResume(){var r=LS.get(plKey('resume'),[]),dirty=false;
+r.forEach(function(x){if(isLiveItem(x)&&x.pos){x.pos=0;dirty=true;}});
+if(dirty)LS.set(plKey('resume'),r);return r;}
+function setResume(v){LS.set(plKey('resume'),v);}
+function activatePlaylist(id){state.activeId=id;LS.set('activeId',id);state.items=[];state.selCat=null;}
+function deletePlaylist(id){var wasActive=state.activeId===id;
+state.playlists=state.playlists.filter(function(pl){return pl.id!==id;});
+LS.set('playlists',state.playlists);
+['favs_','resume_'].forEach(function(pre){try{localStorage.removeItem('ipm_'+pre+id);}catch(e){}});
+try{var dead=[];for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);
+if(k&&k.indexOf('ipm_cache_'+id+'_')===0)dead.push(k);}
+dead.forEach(function(k){localStorage.removeItem(k);});}catch(e){}
+Object.keys(state.cache).forEach(function(k){if(k.indexOf(id+'_')===0)delete state.cache[k];});
+if(wasActive){state.activeId=state.playlists[0]?state.playlists[0].id:null;LS.set('activeId',state.activeId);state.items=[];}}
+function deviceId(){var d=LS.get('device',null);if(!d){var c='0123456789ABCDEFGHJKMNPQRSTVWXYZ',s='';for(var i=0;i<8;i++)s+=c[Math.floor(Math.random()*32)];d=s.slice(0,4)+'-'+s.slice(4);LS.set('device',d);}return d;}
+function trialDaysLeft(){var first=LS.get('first',null);if(!first){first=Date.now();LS.set('first',first);}var left=7-Math.floor((Date.now()-first)/86400000);return left;}
+function isActivated(){return LS.get('activated',false)===true;}
+function canUse(){return isActivated()||trialDaysLeft()>0;}
+/* Regional lifetime price (like Android Egypt edition): Egypt $2, rest $4.
+   Country is detected from the public IP (ipwho.is, then ipapi.co) and
+   cached for 7 days; if detection fails the price stays $4. */
+var pricingCache=LS.get('pricingCountry',null);
+var pricingCountry=(pricingCache&&pricingCache.country&&Date.now()-pricingCache.at<7*86400000)?pricingCache.country:null;
+var pricingPromise=null;
+function isEgypt(){return pricingCountry==='EG';}
+function priceUsd(){return isEgypt()?2:4;}
+function checkoutRegion(){return isEgypt()?'egypt':'intl';}
+function fetchCountry(url){var timeout=new Promise(function(_,reject){setTimeout(function(){reject(new Error('timeout'));},5000);});
+return Promise.race([fetch(url),timeout]).then(function(r){if(!r.ok)throw new Error('http '+r.status);return r.json();})
+.then(function(j){var c=j&&j.country_code;return (typeof c==='string'&&/^[A-Za-z]{2}$/.test(c))?c.toUpperCase():null;});}
+function detectCountry(){if(pricingCountry)return Promise.resolve(pricingCountry);
+if(pricingPromise)return pricingPromise;
+pricingPromise=fetchCountry('https://ipwho.is/').catch(function(){return null;})
+.then(function(c){return c||fetchCountry('https://ipapi.co/json/').catch(function(){return null;});})
+.then(function(c){if(c){pricingCountry=c;LS.set('pricingCountry',{country:c,at:Date.now()});}
+else if(pricingCache&&pricingCache.country)pricingCountry=pricingCache.country;
+refreshPricingUI();return pricingCountry;});
+return pricingPromise;}
+/* ---- D-pad spatial focus ---- */
+var focusEl=null;
+function focusables(){var els=document.querySelectorAll('#playerWrap:not(.hidden) .focusable, #app .focusable');var out=[];for(var i=0;i<els.length;i++){if(els[i].offsetParent!==null)out.push(els[i]);}return out;}
+function setFocus(el){if(focusEl)focusEl.classList.remove('focused');focusEl=el;if(el){el.classList.add('focused');if(el.tagName==='INPUT'||el.tagName==='TEXTAREA'){el.focus();}else if(document.activeElement&&document.activeElement.blur)document.activeElement.blur();try{el.scrollIntoView({block:'nearest'});}catch(e){}}}
+function moveFocus(dir){var els=focusables();if(!els.length)return;if(!focusEl||els.indexOf(focusEl)<0){setFocus(els[0]);return;}
+var r=focusEl.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2,best=null,bestScore=1e18;
+els.forEach(function(el){if(el===focusEl)return;var q=el.getBoundingClientRect(),x=q.left+q.width/2,y=q.top+q.height/2,dx=x-cx,dy=y-cy;
+var rtl=document.documentElement.dir==='rtl';
+if(dir==='up'&&dy>=-4)return;if(dir==='down'&&dy<=4)return;
+if(dir==='left'&&dx>=-4)return;if(dir==='right'&&dx<=4)return;
+var primary=(dir==='up'||dir==='down')?Math.abs(dy):Math.abs(dx);
+var secondary=(dir==='up'||dir==='down')?Math.abs(dx):Math.abs(dy);
+var score=primary*3+secondary;if(score<bestScore){bestScore=score;best=el;}});
+if(best)setFocus(best);}
+function firstFocus(){var els=focusables();var target=null;for(var i=0;i<els.length;i++){if(!els[i].classList.contains('menuBtn')){target=els[i];break;}}setFocus(target||els[0]||null);}
+document.addEventListener('keydown',function(e){
+var playerOpen=!document.getElementById('playerWrap').classList.contains('hidden');
+var k=e.keyCode;
+if(playerOpen){playerKey(e);return;}
+if(k===37){moveFocus('left');e.preventDefault();}
+else if(k===39){moveFocus('right');e.preventDefault();}
+else if(k===38){moveFocus('up');e.preventDefault();}
+else if(k===40){moveFocus('down');e.preventDefault();}
+else if(k===13){if(focusEl&&focusEl.tagName!=='INPUT'&&focusEl.tagName!=='TEXTAREA'){focusEl.click();e.preventDefault();}}
+else if(k===461||k===8){if(focusEl&&(focusEl.tagName==='INPUT'||focusEl.tagName==='TEXTAREA')&&k===8)return;goBack();e.preventDefault();}
+});
+document.addEventListener('click',function(e){var el=e.target.closest?e.target.closest('.focusable'):null;if(el)setFocus(el);});
+var navStack=[];
+function goBack(){if(navStack.length){var fn=navStack.pop();fn();}else{showExit();}}
+function showExit(){toast(lang==='ar'?'اضغط رجوع مرة أخرى للخروج':'Press Back again to exit');
+if(showExit.armed){try{window.close();}catch(e){}}
+showExit.armed=true;setTimeout(function(){showExit.armed=false;},2500);}
+function toast(msg){var el=document.getElementById('toast');el.textContent=msg;el.classList.remove('hidden');clearTimeout(toast.t);toast.t=setTimeout(function(){el.classList.add('hidden');},3000);}
+
+/* ---- Menu & shell ---- */
+var MENU=['home','live','movies','series','playlists','matches','settings'];
+function renderMenu(){var m=document.getElementById('menu');m.innerHTML=MENU.map(function(s){
+return '<button class="focusable menuBtn" data-s="'+s+'">'+esc(t(s))+'</button>';}).join('');
+Array.prototype.forEach.call(m.children,function(b){b.onclick=function(){navStack=[];show(b.dataset.s);};});
+var tl=document.getElementById('trialLine');
+tl.textContent=isActivated()?t('activated'):(trialDaysLeft()>0?t('trial')(trialDaysLeft()):t('expired'));}
+setInterval(function(){var d=new Date();document.getElementById('clock').textContent=('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2);},1000);
+function show(screen){state.screen=screen;renderMenu();
+if(!canUse()&&screen!=='settings'){renderPaywall();return;}
+if(screen==='home')renderHome();
+else if(screen==='live')renderBrowse('live');
+else if(screen==='movies')renderBrowse('movie');
+else if(screen==='series')renderBrowse('series');
+else if(screen==='playlists')renderPlaylists();
+else if(screen==='matches')renderMatches();
+else if(screen==='settings')renderSettings();}
+function renderHome(){var cont=getResume(),fav=getFavs();
+var h='<h1>'+esc(t('home'))+'</h1><p class="small">'+esc(t('welcome'))+'</p><p class="small">'+esc(t('legal'))+'</p>';
+if(cont.length){h+='<h2>'+esc(t('cont'))+'</h2><div class="grid">'+cont.slice(0,12).map(function(it,i){return cardHtml(it,'resume',i);}).join('')+'</div>';}
+if(fav.length){h+='<h2>'+esc(t('fav'))+'</h2><div class="grid">'+fav.slice(0,12).map(function(it,i){return cardHtml(it,'fav',i);}).join('')+'</div>';}
+content.innerHTML=h;bindCards();firstFocus();}
+function cardHtml(it,src,i){return '<div class="focusable card" data-src="'+src+'" data-i="'+i+'">'+
+(it.img?'<img loading="lazy" decoding="async" src="'+esc(it.img)+'" onerror="this.style.visibility=\'hidden\'">':'<img>')+
+'<div class="t">'+esc(it.name)+'</div></div>';}
+function bindCards(){Array.prototype.forEach.call(content.querySelectorAll('.card'),function(c){
+c.onclick=function(){var src=c.dataset.src,i=+c.dataset.i;
+var it=src==='resume'?getResume()[i]:src==='fav'?getFavs()[i]:state.items[i];
+if(it)openItem(it);};});}
+/* ---- Playlists ---- */
+function renderPlaylists(){var h='<h1>'+esc(t('playlists'))+'</h1>';
+state.playlists.forEach(function(p){var isAct=activePl()&&p.id===activePl().id;
+h+='<div class="row" style="margin-bottom:12px"><button class="focusable btn'+(isAct?' plActive':'')+'" data-act="'+esc(p.id)+'">'+esc(p.name)+' ('+esc(p.type)+') '+(isAct?'<span class="plBadge">'+esc(t('activeNow'))+'</span>':'<span class="plHint">'+esc(t('tapActivate'))+'</span>')+'</button><button class="focusable btn" data-del="'+esc(p.id)+'">'+esc(t('del'))+'</button></div>';});
+h+='<h2>'+esc(t('addXt'))+'</h2><label>'+esc(t('paste'))+'</label><textarea id="paste" class="focusable" rows="3"></textarea>'+
+'<label>'+esc(t('name'))+'</label><input id="plName" class="focusable">'+
+'<label>'+esc(t('host'))+'</label><input id="plHost" class="focusable" placeholder="http://server:port">'+
+'<label>'+esc(t('user'))+'</label><input id="plUser" class="focusable">'+
+'<label>'+esc(t('pass'))+'</label><input id="plPass" class="focusable" type="password">'+
+'<div class="row"><button class="focusable btn" id="saveXt">'+esc(t('save'))+' Xtream</button></div>'+
+'<h2>'+esc(t('addM3u'))+'</h2><label>M3U URL</label><input id="m3uUrl" class="focusable">'+
+'<div class="row"><button class="focusable btn" id="saveM3u">'+esc(t('save'))+' M3U</button></div>';
+content.innerHTML=h;
+Array.prototype.forEach.call(content.querySelectorAll('[data-act]'),function(b){b.onclick=function(){
+activatePlaylist(b.dataset.act);var pl=activePl();toast('✓ '+t('switched')+': '+(pl?pl.name:''));renderPlaylists();
+var nb=content.querySelector('[data-act="'+b.dataset.act+'"]');if(nb)setFocus(nb);};});
+Array.prototype.forEach.call(content.querySelectorAll('[data-del]'),function(b){b.onclick=function(){
+if(b.dataset.armed!=='1'){b.dataset.armed='1';b.textContent=t('confirmDel');
+setTimeout(function(){if(b.isConnected){b.dataset.armed='';b.textContent=t('del');}},3000);return;}
+deletePlaylist(b.dataset.del);renderPlaylists();};});
+document.getElementById('paste').addEventListener('change',function(){parsePaste(this.value);});
+document.getElementById('saveXt').onclick=function(){
+var host=val('plHost').replace(/\/+$/,''),user=val('plUser'),pass=val('plPass');
+if(!host||!user){toast(t('err'));return;}
+if(!/^https?:\/\//.test(host))host='http://'+host;
+addPlaylist({type:'xtream',name:val('plName')||host,host:host,user:user,pass:pass});};
+document.getElementById('saveM3u').onclick=function(){var u=val('m3uUrl');if(!u){toast(t('err'));return;}
+addPlaylist({type:'m3u',name:val('plName')||'M3U',url:u});};
+firstFocus();}
+function val(id){var e=document.getElementById(id);return e?e.value.trim():'';}
+function addPlaylist(p){p.id=newPlId();state.playlists.push(p);LS.set('playlists',state.playlists);activatePlaylist(p.id);toast('✓');show('home');}
+function parsePaste(txt){if(!txt)return;
+var m=txt.match(/(https?:\/\/[^\s]+?)\/(?:get|player_api)\.php\?([^\s]+)/);
+if(m){var q={};m[2].split('&').forEach(function(kv){var p=kv.split('=');q[p[0]]=decodeURIComponent(p[1]||'');});
+setVal('plHost',m[1]);setVal('plUser',q.username||'');setVal('plPass',q.password||'');return;}
+var host=(txt.match(/(?:host|server|السيرفر|الرابط)\s*[:：]\s*(\S+)/i)||[])[1];
+var user=(txt.match(/(?:username|user|اسم المستخدم|اليوزر)\s*[:：]\s*(\S+)/i)||[])[1];
+var pass=(txt.match(/(?:password|pass|كلمة السر|الباسورد)\s*[:：]\s*(\S+)/i)||[])[1];
+if(host)setVal('plHost',host);if(user)setVal('plUser',user);if(pass)setVal('plPass',pass);
+if(!host&&/^https?:\/\/\S+\.m3u8?(\?|$)/.test(txt.trim()))setVal('m3uUrl',txt.trim());}
+function setVal(id,v){var e=document.getElementById(id);if(e)e.value=v;}
+/* ---- Data layer ---- */
+function xtUrl(pl,action,extra){return pl.host+'/player_api.php?username='+encodeURIComponent(pl.user)+'&password='+encodeURIComponent(pl.pass)+(action?'&action='+action:'')+(extra||'');}
+/* WAF-gentle serialized fetch: one request at a time, spaced; spacing shrinks only
+   after an origin proves friendly (consecutive successes); 403/429/468 = stop, no retries. */
+var xtQueue=Promise.resolve(),xtLast=0,blockedUntil={};
+function originOf(url){var m=String(url).match(/^(https?:\/\/[^\/]+)/);return m?m[1]:'local';}
+function friendlyCount(origin){return (LS.get('friendly',{})[origin])||0;}
+function noteFriendly(origin,ok){var f=LS.get('friendly',{});f[origin]=ok?Math.min(50,(f[origin]||0)+1):0;LS.set('friendly',f);}
+function spacingFor(origin){var c=friendlyCount(origin);return c>=15?60:c>=5?120:400;}
+function xtFetch(url){var origin=originOf(url);
+var run=function(){
+if(blockedUntil[origin]&&Date.now()<blockedUntil[origin])return Promise.reject(new Error('blocked-wait'));
+var wait=Math.max(0,spacingFor(origin)-(Date.now()-xtLast));
+return new Promise(function(res){setTimeout(res,wait);}).then(function(){xtLast=Date.now();return fetch(url);})
+.then(function(r){
+if(r.status===468||r.status===429||r.status===403){noteFriendly(origin,false);
+blockedUntil[origin]=Date.now()+60000;throw new Error('blocked-'+r.status);}
+if(!r.ok)throw new Error(String(r.status));
+noteFriendly(origin,true);return r;});};
+var p=xtQueue.then(run,run);xtQueue=p.then(function(){},function(){});return p;}
+/* Cache-first: in-memory (fresh <60s = no network) -> localStorage (render instantly,
+   refresh in background) -> network. Keys include playlist id, so playlists never mix. */
+function memGet(key){var e=state.cache[key];return e&&Date.now()-e.ts<60000?e.data:null;}
+function memSet(key,data){state.cache[key]={ts:Date.now(),data:data};}
+function diskGet(key){var e=LS.get('cache_'+key,null);return e&&e.data?e.data:null;}
+function diskSet(key,data){try{LS.set('cache_'+key,{ts:Date.now(),data:data});}catch(e){}}
+function trimItems(items){return items.slice(0,300).map(function(it){return{kind:it.kind,id:it.id,name:it.name,img:it.img,url:it.url,cat:it.cat||'',plot:(it.plot||'').slice(0,300),cast:it.cast||'',rating:it.rating||'',year:it.year||'',added:it.added||0};});}
+function cacheFirst(key,loader,onCached,trim){
+var mem=memGet(key);if(mem){if(onCached)onCached(mem);return Promise.resolve(mem);}
+var disk=diskGet(key);if(disk&&onCached)onCached(disk);
+return loader().then(function(data){memSet(key,data);diskSet(key,trim?trim(data):data);return data;})
+.catch(function(e){if(disk)return disk;throw e;});}
+function fetchJson(url){return xtFetch(url).then(function(r){return r.json();});}
+function fetchText(url){return xtFetch(url).then(function(r){return r.text();});}
+function getCategories(kind,onCached){var pl=activePl();if(!pl)return Promise.reject(new Error('nopl'));
+var key=pl.id+'_cats_'+kind;
+return cacheFirst(key,function(){
+if(pl.type==='xtream'){var act=kind==='live'?'get_live_categories':kind==='movie'?'get_vod_categories':'get_series_categories';
+return fetchJson(xtUrl(pl,act)).then(function(a){return (a||[]).map(function(c){return{id:String(c.category_id),name:c.category_name};});});}
+return loadM3u(pl).then(function(items){var seen={},out=[];items.forEach(function(it){if(it.kind===kind&&!seen[it.cat]){seen[it.cat]=1;out.push({id:it.cat,name:it.cat});}});return out;});
+},onCached,null);}
+function getItems(kind,catId,onCached){var pl=activePl();if(!pl)return Promise.reject(new Error('nopl'));
+var key=pl.id+'_items_'+kind+'_'+(catId||'all');
+return cacheFirst(key,function(){
+if(pl.type==='m3u'){return loadM3u(pl).then(function(items){return items.filter(function(it){return it.kind===kind&&(!catId||it.cat===catId);}).slice(0,600);});}
+var act=kind==='live'?'get_live_streams':kind==='movie'?'get_vod_streams':'get_series';
+var url=xtUrl(pl,act,catId?'&category_id='+encodeURIComponent(catId):'');
+return fetchJson(url).then(function(a){return (a||[]).slice(0,600).map(function(s){return mapXt(pl,kind,s);});});
+},onCached,trimItems);}
+function mapXt(pl,kind,s){var id=s.stream_id||s.series_id;
+var ext=kind==='live'?'ts':(s.container_extension||'mp4');
+var base=kind==='live'?'live':kind==='movie'?'movie':'series';
+return{kind:kind,id:String(id),name:s.name||s.title||'',img:s.stream_icon||s.cover||'',
+url:pl.host+'/'+base+'/'+encodeURIComponent(pl.user)+'/'+encodeURIComponent(pl.pass)+'/'+id+'.'+ext,
+plot:s.plot||'',cast:s.cast||'',rating:s.rating||'',year:(s.releaseDate||s.releasedate||'').slice(0,4),added:s.added||0};}
+function loadM3u(pl){var key=pl.id+'_m3u';var mem=memGet(key);if(mem)return Promise.resolve(mem);
+return fetchText(pl.url).then(function(txt){var items=parseM3u(txt);memSet(key,items);return items;});}
+function parseM3u(txt){var lines=txt.split(/\r?\n/),out=[],cur=null;
+lines.forEach(function(line){line=line.trim();
+if(line.indexOf('#EXTINF')===0){var name=line.split(',').slice(1).join(',').trim();
+var logo=(line.match(/tvg-logo="([^"]*)"/)||[])[1]||'';
+var group=(line.match(/group-title="([^"]*)"/)||[])[1]||'';
+cur={name:name,img:logo,cat:group||'M3U'};}
+else if(cur&&line&&line[0]!=='#'){cur.url=line;
+var g=(cur.cat+' '+cur.name).toLowerCase();
+cur.kind=/movie|film|vod|أفلام/.test(g)?'movie':/series|مسلسل/.test(g)?'series':'live';
+cur.id=cur.url;out.push(cur);cur=null;}});
+return out.slice(0,20000);}
+
+/* ---- Browse & detail ---- */
+function errText(e){return e&&String(e.message||e).indexOf('blocked')===0?t('blocked'):t('err');}
+function renderBrowse(kind){state.kind=kind;state.selCat=null;var token=++state.browseToken;
+var title=t(kind==='live'?'live':kind==='movie'?'movies':'series');
+content.innerHTML='<h1>'+esc(title)+'</h1><p class="small">'+esc(t('loading'))+'</p>';
+if(!activePl()){content.innerHTML='<h1>'+esc(t('playlists'))+'</h1><p class="small">'+esc(t('welcome'))+'</p>';firstFocus();return;}
+var renderedCats='';
+function drawCats(cats){if(token!==state.browseToken)return;
+var json=JSON.stringify(cats);if(json===renderedCats)return;var firstDraw=!renderedCats;renderedCats=json;
+var hadFocusCat=focusEl&&focusEl.classList&&focusEl.classList.contains('cat')?focusEl.dataset.cat:null;
+var h='<h1>'+esc(title)+'</h1><div class="row" id="cats">';
+h+='<button class="focusable cat" data-cat="">'+esc(t('all'))+'</button>';
+cats.slice(0,60).forEach(function(c){h+='<button class="focusable cat" data-cat="'+esc(c.id)+'">'+esc(c.name)+'</button>';});
+h+='</div><div id="gridWrap" style="margin-top:24px"><p class="small">'+esc(t('loading'))+'</p></div>';
+content.innerHTML=h;
+Array.prototype.forEach.call(content.querySelectorAll('.cat'),function(b){b.onclick=function(){state.selCat=b.dataset.cat||null;loadGrid(kind,state.selCat);};});
+if(firstDraw){firstFocus();loadGrid(kind,null);}
+else{loadGrid(kind,state.selCat);
+if(hadFocusCat!==null){var nb=content.querySelector('.cat[data-cat="'+hadFocusCat+'"]');if(nb)setFocus(nb);}
+if(!focusEl||!document.contains(focusEl))firstFocus();}}
+getCategories(kind,drawCats).then(drawCats).catch(function(e){
+if(token!==state.browseToken||renderedCats)return;
+content.innerHTML='<h1>'+esc(errText(e))+'</h1>';firstFocus();});}
+function loadGrid(kind,catId){var token=++state.gridToken;var w=document.getElementById('gridWrap');
+var rendered='';
+function draw(items){if(token!==state.gridToken)return;var wrap=document.getElementById('gridWrap');if(!wrap)return;
+var json=JSON.stringify(items.slice(0,120).map(function(it){return it.id+it.name;}));
+if(json===rendered)return;rendered=json;state.items=items;
+var focusWasInGrid=focusEl&&wrap.contains(focusEl);
+wrap.innerHTML=items.length?'<div class="grid">'+items.slice(0,120).map(function(it,i){return cardHtml(it,'grid',i);}).join('')+'</div>':'<p class="small">'+esc(t('empty'))+'</p>';
+bindCards();
+if(focusWasInGrid&&(!focusEl||!document.contains(focusEl))){var c=wrap.querySelector('.card');if(c)setFocus(c);}}
+if(w&&!diskGet(activePl().id+'_items_'+kind+'_'+(catId||'all'))&&!memGet(activePl().id+'_items_'+kind+'_'+(catId||'all')))
+w.innerHTML='<p class="small">'+esc(t('loading'))+'</p>';
+getItems(kind,catId,draw).then(draw).catch(function(e){
+if(token!==state.gridToken||rendered)return;var wrap=document.getElementById('gridWrap');
+if(wrap)wrap.innerHTML='<p class="small">'+esc(errText(e))+'</p>';});}
+function openItem(it){if(it.kind==='live'){play(it);return;}
+navStack.push(function(){show(state.screen);});
+var favs=getFavs(),isFav=favs.some(function(f){return f.url===it.url;});
+content.innerHTML='<div class="detail">'+(it.img?'<img class="poster" src="'+esc(it.img)+'">':'<img class="poster">')+
+'<div><h1>'+esc(it.name)+'</h1><div class="meta">'+esc([it.year,it.rating?'★ '+it.rating:''].join('  '))+'</div>'+
+'<div class="row"><button class="focusable btn" id="dPlay">▶ '+esc(t('play'))+'</button>'+
+'<button class="focusable btn" id="dFav">'+esc(isFav?t('remFav'):t('addFav'))+'</button></div>'+
+'<h2>'+esc(t('story'))+'</h2><p class="plot" id="dPlot">'+esc(it.plot||t('loading'))+'</p>'+
+(it.cast?'<h2>'+esc(t('cast'))+'</h2><p class="plot">'+esc(it.cast)+'</p>':'')+
+'<div id="dEps"></div></div></div>';
+firstFocus();
+document.getElementById('dPlay').onclick=function(){if(it.kind==='series')loadEpisodes(it);else play(it);};
+document.getElementById('dFav').onclick=function(){toggleFav(it);openItem(it);};
+if(!it.plot)wikiSummary(it.name).then(function(s){var e=document.getElementById('dPlot');if(e)e.textContent=s||'—';});
+if(it.kind==='series')loadEpisodes(it);}
+function toggleFav(it){var favs=getFavs();var i=favs.findIndex(function(f){return f.url===it.url;});
+if(i>=0)favs.splice(i,1);else favs.unshift(it);setFavs(favs.slice(0,200));}
+function wikiSummary(name){var clean=name.replace(/[\[\(].*?[\]\)]/g,'').trim();
+var langs=lang==='ar'?['ar','en']:['en','ar'];
+function tryLang(i){if(i>=langs.length)return Promise.resolve('');
+return fetchJson('https://'+langs[i]+'.wikipedia.org/w/api.php?action=query&list=search&srsearch='+encodeURIComponent(clean)+'&format=json&origin=*')
+.then(function(r){var hits=r.query&&r.query.search;if(!hits||!hits.length)return tryLang(i+1);
+return fetchJson('https://'+langs[i]+'.wikipedia.org/api/rest_v1/page/summary/'+encodeURIComponent(hits[0].title))
+.then(function(s){return s.extract||'';});}).catch(function(){return tryLang(i+1);});}
+return tryLang(0);}
+function loadEpisodes(it){var pl=activePl(),w=document.getElementById('dEps');if(!w)return;
+if(!pl||pl.type!=='xtream'){w.innerHTML='<p class="small">'+esc(t('empty'))+'</p>';return;}
+w.innerHTML='<h2>'+esc(t('episodes'))+'</h2><p class="small">'+esc(t('loading'))+'</p>';
+fetchJson(xtUrl(pl,'get_series_info','&series_id='+encodeURIComponent(it.id))).then(function(info){
+var eps=[],seasons=info.episodes||{};
+Object.keys(seasons).sort().forEach(function(sn){(seasons[sn]||[]).forEach(function(ep){
+eps.push({kind:'movie',name:it.name+' S'+sn+'E'+ep.episode_num+' '+(ep.title||''),img:it.img,
+url:pl.host+'/series/'+encodeURIComponent(pl.user)+'/'+encodeURIComponent(pl.pass)+'/'+ep.id+'.'+(ep.container_extension||'mp4')});});});
+state.items=eps;
+w.innerHTML='<h2>'+esc(t('episodes'))+'</h2><div class="grid">'+eps.slice(0,120).map(function(e,i){return cardHtml(e,'grid',i);}).join('')+'</div>';
+bindCards();}).catch(function(){w.innerHTML='<p class="small">'+esc(t('err'))+'</p>';});}
+/* ---- Player ---- */
+var video=document.getElementById('video'),curItem=null,chromeTimer=null;
+function play(it){curItem=it;endScrub(false);hideReadout();
+document.getElementById('playerWrap').classList.remove('hidden');
+document.getElementById('pTitle').textContent=it.name;
+document.getElementById('btnSubs').textContent=t('subs');
+document.getElementById('btnAudio').textContent=t('audio');
+document.getElementById('btnClose').textContent=t('close');
+if(window._hls){try{window._hls.destroy();}catch(e){}window._hls=null;}
+if(/\.m3u8(\?|$)/i.test(it.url)&&window.Hls&&Hls.isSupported()){window._hls=new Hls({enableWorker:true});window._hls.loadSource(it.url);window._hls.attachMedia(video);}
+else video.src=it.url;
+var resume=getResume(),found=resume.filter(function(r){return r.url===it.url;})[0];
+video.onloadedmetadata=function(){if(!isLiveItem(it)&&found&&found.pos>10&&video.duration&&found.pos<video.duration-30)video.currentTime=found.pos;};
+video.play().catch(function(){pMsg(t('err'));});
+hideChrome();updateTimeline();saveResume(it,isLiveItem(it)?0:(found?found.pos:0));}
+/* Subtitles: embedded tracks only, user-choice via menu. No external subtitle
+   search/download and nothing is auto-enabled on play (verified v1.0.2). */
+function saveResume(it,pos){var r=getResume().filter(function(x){return x.url!==it.url;});
+r.unshift({kind:it.kind,name:it.name,img:it.img,url:it.url,pos:isLiveItem(it)?0:(pos||0)});setResume(r.slice(0,24));}
+setInterval(function(){if(curItem&&!video.paused&&video.currentTime>5)saveResume(curItem,Math.floor(video.currentTime));},5000);
+function fmt(s){s=Math.floor(s||0);var h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=s%60;
+return (h?h+':':'')+('0'+m).slice(-2)+':'+('0'+x).slice(-2);}
+function pMsg(m){document.getElementById('pMsg').textContent=m||'';}
+/* ---- Seek & controls (v1.0.3, Ehab-approved) ----
+   OK shows controls with focus on the timeline. Left/Right seeks
+   IMMEDIATELY 10s; repeated presses / holding accelerate 30s -> 60s.
+   No scrub preview, no OK-to-commit. Down from the timeline goes to
+   the buttons row below (subtitles first), Up from the buttons
+   returns to the timeline. Buttons keep focus highlighting; the
+   timeline is never shaded (see CSS). Controls auto-hide after 5s.
+   Magic Remote click on the timeline seeks straight to that point. */
+var seekGesture={presses:0,lastDir:0,lastAt:0,lastApplied:0,base:0,target:0};
+function seekable(){return isFinite(video.duration)&&video.duration>0;}
+function clampTime(x){return Math.max(0,seekable()?Math.min(video.duration,x):x);}
+function showReadout(main,sub){var el=document.getElementById('seekReadout');
+el.innerHTML=esc(main)+(sub?'<span class="sub">'+esc(sub)+'</span>':'');
+el.classList.remove('hidden');clearTimeout(showReadout.t);
+showReadout.t=setTimeout(hideReadout,1600);}
+function hideReadout(){document.getElementById('seekReadout').classList.add('hidden');}
+function updateTimeline(){var pos=video.currentTime||0;
+var pct=seekable()?Math.max(0,Math.min(100,pos/video.duration*100)):0;
+document.getElementById('tlFill').style.width=pct+'%';
+document.getElementById('tlKnob').style.left=pct+'%';
+document.getElementById('pTime').textContent=seekable()?(fmt(pos)+' / '+fmt(video.duration)):t('liveNow');}
+video.addEventListener('timeupdate',updateTimeline);
+video.addEventListener('loadedmetadata',updateTimeline);
+function seekStepSec(presses){return presses<=2?10:presses<=4?30:60;}
+function seekStep(dir,isRepeat){
+if(!seekable()){showReadout(t('liveNow'));return;}
+var now=Date.now();
+if(isRepeat&&now-seekGesture.lastApplied<300){seekGesture.lastAt=now;if(!document.getElementById('chrome').classList.contains('hidden'))showChrome(true);return;}
+if(dir!==seekGesture.lastDir||now-seekGesture.lastAt>1500){
+seekGesture.presses=1;seekGesture.base=video.currentTime;seekGesture.target=video.currentTime;}
+else seekGesture.presses++;
+seekGesture.lastDir=dir;seekGesture.lastAt=now;seekGesture.lastApplied=now;
+seekGesture.target=clampTime(seekGesture.target+dir*seekStepSec(seekGesture.presses));
+video.currentTime=seekGesture.target;updateTimeline();
+var delta=Math.round(seekGesture.target-seekGesture.base);
+showReadout((delta<0?'-':'+')+fmt(Math.abs(delta))+'  '+fmt(seekGesture.target)+' / '+fmt(video.duration));
+/* Keep controls alive if already open; hidden seek shows readout only. */
+if(!document.getElementById('chrome').classList.contains('hidden'))showChrome(true);}
+function seekBy(sec){seekGesture.presses=0;seekGesture.lastDir=0;seekStep(sec<0?-1:1,false);}
+function showChrome(keepFocus){document.getElementById('chrome').classList.remove('hidden');
+clearTimeout(chromeTimer);
+chromeTimer=setTimeout(hideChrome,5000);
+updateTimeline();
+if(!keepFocus)setFocus(document.getElementById('timeline'));}
+function hideChrome(){
+document.getElementById('chrome').classList.add('hidden');
+document.getElementById('trackPanel').classList.add('hidden');}
+function closePlayer(){hideReadout();seekGesture.presses=0;seekGesture.lastDir=0;
+if(curItem)saveResume(curItem,Math.floor(video.currentTime||0));
+video.pause();video.removeAttribute('src');video.load();curItem=null;
+document.getElementById('playerWrap').classList.add('hidden');pMsg('');firstFocus();}
+function playerKey(e){var k=e.keyCode,chromeOpen=!document.getElementById('chrome').classList.contains('hidden');
+var onTimeline=focusEl&&focusEl.id==='timeline';
+var inTrack=focusEl&&document.getElementById('trackPanel').contains(focusEl);
+var onBtn=focusEl&&focusEl.classList&&focusEl.classList.contains('pbtn');
+if(k===461||k===8){if(chromeOpen)hideChrome();else closePlayer();e.preventDefault();return;}
+if(k===13){if(!chromeOpen)showChrome();
+else if(onTimeline){if(video.paused)video.play();else video.pause();showChrome(true);}
+else if(focusEl)focusEl.click();e.preventDefault();return;}
+if(k===415){video.play();return;}if(k===19){video.pause();return;}
+if(k===412||k===417){seekStep(k===412?-1:1,e.repeat);e.preventDefault();return;}
+if(k===37||k===39){var dir=k===37?-1:1;
+if(chromeOpen&&(onBtn||inTrack)){moveFocus(k===37?'left':'right');showChrome(true);}
+else seekStep(dir,e.repeat);
+e.preventDefault();return;}
+if(k===38||k===40){if(!chromeOpen){showChrome();}
+else if(inTrack){moveFocus(k===38?'up':'down');showChrome(true);}
+else if(onTimeline&&k===40){setFocus(document.getElementById('btnSubs'));showChrome(true);}
+else if(onBtn&&k===38){setFocus(document.getElementById('timeline'));showChrome(true);}
+else showChrome(true);
+e.preventDefault();return;}}
+document.getElementById('btnPlay').onclick=function(){if(video.paused)video.play();else video.pause();showChrome(true);};
+document.getElementById('btnBack10').onclick=function(){seekBy(-10);showChrome(true);setFocus(document.getElementById('btnBack10'));};
+document.getElementById('btnFwd10').onclick=function(){seekBy(10);showChrome(true);setFocus(document.getElementById('btnFwd10'));};
+document.getElementById('btnClose').onclick=closePlayer;
+document.getElementById('btnSubs').onclick=function(){trackMenu('subs');};
+document.getElementById('btnAudio').onclick=function(){trackMenu('audio');};
+/* Magic Remote: click anywhere on the timeline to seek there immediately */
+document.getElementById('timeline').addEventListener('click',function(e){
+if(!seekable()){showReadout(t('liveNow'));return;}
+var r=this.getBoundingClientRect();if(!r.width)return;
+var ratio=Math.max(0,Math.min(1,(e.clientX-r.left)/r.width));
+video.currentTime=ratio*video.duration;updateTimeline();
+showReadout(fmt(video.currentTime)+' / '+fmt(video.duration));
+showChrome(true);setFocus(this);});
+function trackMenu(kind){var p=document.getElementById('trackPanel');p.classList.remove('hidden');showChrome(true);
+var html='';
+if(kind==='subs'){var tracks=video.textTracks||[];
+html+='<button class="focusable" data-tr="-1">'+esc(t('off'))+'</button>';
+for(var i=0;i<tracks.length;i++)html+='<button class="focusable" data-tr="'+i+'">'+esc(tracks[i].label||tracks[i].language||('Track '+(i+1)))+(tracks[i].mode==='showing'?' ●':'')+'</button>';
+if(!tracks.length)html+='<p class="small">'+esc(t('noTracks'))+'</p>';}
+else{var at=video.audioTracks||[];
+for(var j=0;j<at.length;j++)html+='<button class="focusable" data-au="'+j+'">'+esc(at[j].label||at[j].language||('Audio '+(j+1)))+(at[j].enabled?' ●':'')+'</button>';
+if(!at.length)html+='<p class="small">'+esc(t('noTracks'))+'</p>';}
+p.innerHTML=html;
+Array.prototype.forEach.call(p.querySelectorAll('button'),function(b){b.onclick=function(){
+if(b.dataset.tr!==undefined){var idx=+b.dataset.tr;for(var i=0;i<video.textTracks.length;i++)video.textTracks[i].mode=(i===idx?'showing':'disabled');}
+if(b.dataset.au!==undefined){var a=+b.dataset.au;for(var j=0;j<video.audioTracks.length;j++)video.audioTracks[j].enabled=(j===a);}
+hideChrome();};});
+var first=p.querySelector('button');if(first)setFocus(first);}
+/* ---- Matches (TheSportsDB free demo key) ---- */
+var LEAGUES=[{id:4328,en:'Premier League'},{id:4335,en:'La Liga'},{id:4332,en:'Serie A'},{id:4331,en:'Bundesliga'},{id:4334,en:'Ligue 1'},{id:4480,en:'UEFA Champions League'},{id:4481,en:'UEFA Europa League'},{id:4337,en:'Eredivisie'},{id:4344,en:'Primeira Liga'},{id:4346,en:'MLS'}];
+function renderMatches(){content.innerHTML='<h1>'+esc(t('matches'))+'</h1><div class="row">'+
+LEAGUES.map(function(l,i){return '<button class="focusable cat" data-lg="'+i+'">'+esc(l.en)+'</button>';}).join('')+
+'</div><div id="mWrap" style="margin-top:24px"></div>';
+Array.prototype.forEach.call(content.querySelectorAll('[data-lg]'),function(b){b.onclick=function(){loadMatches(LEAGUES[+b.dataset.lg]);};});
+firstFocus();loadMatches(LEAGUES[0]);}
+function loadMatches(lg){var w=document.getElementById('mWrap');w.innerHTML='<p class="small">'+esc(t('loading'))+'</p>';
+fetchJson('https://www.thesportsdb.com/api/v1/json/123/eventsnextleague.php?id='+lg.id).then(function(r){
+var ev=(r&&r.events)||[];
+w.innerHTML=ev.length?ev.slice(0,15).map(function(e){
+return '<div class="match"><span>'+esc(e.strHomeTeam)+' × '+esc(e.strAwayTeam)+'</span><span>'+esc(e.dateEvent||'')+' '+esc((e.strTime||'').slice(0,5))+'</span></div>';}).join('')
+:'<p class="small">'+esc(t('empty'))+'</p>';}).catch(function(){w.innerHTML='<p class="small">'+esc(t('err'))+'</p>';});}
+/* ---- Settings / activation ---- */
+function renderSettings(){content.innerHTML='<h1>'+esc(t('settings'))+'</h1>'+
+'<div class="row"><label>'+esc(t('lang'))+'</label><select id="langSel" class="focusable">'+LANGS.map(function(L){return '<option value="'+L[0]+'"'+(L[0]===lang?' selected':'')+'>'+L[1]+'</option>';}).join('')+'</select></div>'+
+'<h2>'+esc(t('activate'))+'</h2><p class="small">'+esc(t('device'))+': <b>'+esc(deviceId())+'</b></p><p class="small" id="priceLine"></p>'+
+'<p class="small">'+esc(isActivated()?t('activated'):(trialDaysLeft()>0?t('trial')(trialDaysLeft()):t('expired')))+'</p>'+
+'<label>'+esc(t('code'))+'</label><input id="actCode" class="focusable" placeholder="XXXX-XXXX-XXXX">'+
+'<div class="row"><button class="focusable btn" id="actBtn">'+esc(t('activate'))+'</button><button class="focusable btn" id="buyBtn"></button></div><div id="instapayBox"></div>'+
+'<h2>'+esc(t('support'))+'</h2><p class="small">WhatsApp: 01067546219<br>Email: ehab2000eg@hotmail.com</p>'+
+'<p class="small">'+esc(t('legal'))+'</p>';
+document.getElementById('langSel').onchange=function(e){lang=e.target.value;LS.set('lang',lang);applyLang();show('settings');};var buy=document.getElementById('buyBtn');if(buy)buy.onclick=function(){detectCountry().then(function(){window.open('https://iptv-activation.ehab2000eg.workers.dev/checkout?region='+checkoutRegion()+'&device_id='+encodeURIComponent(deviceId()),'_blank');});};
+document.getElementById('actBtn').onclick=function(){verifyCode(val('actCode')).then(function(ok){
+if(ok){LS.set('activated',true);toast('✓ '+t('activated'));renderMenu();show('home');}else toast(t('err'));});};
+refreshPricingUI();detectCountry();firstFocus();}
+function priceLine(el){if(el)el.textContent='VIDAA lifetime activation: $'+priceUsd()+(isEgypt()?' (Egypt)':'')+' (7-day free trial)';}
+function refreshPricingUI(){priceLine(document.getElementById('priceLine'));
+var buy=document.getElementById('buyBtn');if(buy)buy.textContent='$'+priceUsd()+' — '+(lang==='ar'?'ادفع بالبطاقة':'Pay by card');
+var box=document.getElementById('instapayBox');if(!box)return;
+if(!isEgypt()){box.innerHTML='';return;}
+var ar=lang==='ar';
+box.innerHTML='<h2>InstaPay — '+(ar?'داخل مصر فقط':'Egypt only')+'</h2><p class="small">'+
+(ar?'السعر 2 دولار، ويُدفع ما يعادله بالجنيه المصري عبر InstaPay إلى ehab147000@instapay. كلّمنا واتساب أولًا لتأكيد المبلغ بالجنيه، وبعد الدفع ابعت صورة الإيصال ورقم جهازك ('+esc(deviceId())+') واتساب وسنرسل لك كود التفعيل. التفعيل بـInstaPay يدوي وليس فوريًا.'
+:'The price is $2, paid as its Egyptian-pound equivalent via InstaPay to ehab147000@instapay. Message us on WhatsApp first to confirm the EGP amount, then send the receipt and your Device ID ('+esc(deviceId())+') on WhatsApp and we will send your activation code. InstaPay activation is manual, not instant.')+
+'</p><div class="row"><button class="focusable btn" id="instapayBtn">'+(ar?'افتح InstaPay':'Open InstaPay')+'</button>'+
+'<button class="focusable btn" id="instapayWaBtn">'+(ar?'واتساب: تأكيد المبلغ / إرسال الإيصال':'WhatsApp: confirm amount / send receipt')+'</button></div>';
+document.getElementById('instapayBtn').onclick=function(){window.open('https://ipn.eg/S/ehab147000/instapay/4QYWVX','_blank');};
+document.getElementById('instapayWaBtn').onclick=function(){var msg=ar?
+'مرحبًا، عايز أفعّل IPTV Pro Max على شاشة Hisense VIDAA من داخل مصر بـInstaPay (السعر 2 دولار بما يعادله بالجنيه). رقم جهازي: '+deviceId()+'. من فضلك أكّد لي المبلغ بالجنيه قبل الدفع، وبعد الدفع هبعت لك صورة الإيصال هنا.':
+'Hello, I want to activate IPTV Pro Max on a Hisense VIDAA TV from inside Egypt via InstaPay ($2 in EGP equivalent). My device ID: '+deviceId()+'. Please confirm the EGP amount before I pay; after paying I will send the receipt here.';
+window.open('https://wa.me/201067546219?text='+encodeURIComponent(msg),'_blank');};}
+function renderPaywall(){content.innerHTML='<h1>'+esc(t('expired'))+'</h1><p class="small">'+esc(t('device'))+': <b>'+esc(deviceId())+'</b></p><p class="small" id="priceLine"></p>'+
+'<div class="row"><button class="focusable btn" id="pwBtn">'+esc(t('activate'))+'</button></div>';
+refreshPricingUI();detectCountry();document.getElementById('pwBtn').onclick=function(){show('settings');};firstFocus();}
+var CHARSET='0123456789ABCDEFGHJKMNPQRSTVWXYZ';
+function verifyCode(code){var raw=String(code||'').toUpperCase().replace(/[^0-9A-Z]/g,'');
+if(raw.length!==12)return Promise.resolve(false);
+var serial=raw.slice(0,8),check=raw.slice(8);
+function mac(binding){var msg=new TextEncoder().encode('IPTVPROMAX|'+serial+'|'+binding);
+return crypto.subtle.importKey('raw',_secret(),{name:'HMAC',hash:'SHA-256'},false,['sign'])
+.then(function(key){return crypto.subtle.sign('HMAC',key,msg);})
+.then(function(sig){var b=new Uint8Array(sig),s='';for(var i=0;i<4;i++)s+=CHARSET[b[i]%32];return s===check;});}
+return mac('ANY').then(function(ok){return ok||mac(deviceId().replace('-',''));}).catch(function(){return false;});}
+function applyLang(){document.documentElement.lang=lang;document.documentElement.dir=lang==='ar'?'rtl':'ltr';renderMenu();}
+
+/* VIDAA: poll activation server so card payment activates without typing code */
+function pollActivation(){if(isActivated())return;
+fetch('https://iptv-activation.ehab2000eg.workers.dev/activation/status?device_id='+encodeURIComponent(deviceId()))
+.then(function(r){return r.json();}).then(function(j){
+if(j&&j.activated&&j.code){verifyCode(j.code).then(function(ok){if(ok){LS.set('activated',true);toast('✓ '+t('activated'));renderMenu();show(state.screen||'home');}});}
+}).catch(function(){});}
+setInterval(pollActivation,30000);setTimeout(pollActivation,3000);
+
+ensurePlaylistIds();applyLang();show('home');detectCountry();
