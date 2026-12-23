@@ -4,4 +4,5 @@
   <url><loc>https://iptvpromax.app/privacy.html</loc><changefreq>monthly</changefreq><priority>0.3</priority></url>
   <url><loc>https://iptvpromax.app/terms.html</loc><changefreq>monthly</changefreq><priority>0.3</priority></url>
   <url><loc>https://iptvpromax.app/refund.html</loc><changefreq>monthly</changefreq><priority>0.3</priority></url>
+  <url><loc>https://iptvpromax.app/vidaa/</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
 </urlset>
