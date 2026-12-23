@@ -118,7 +118,7 @@ a{color:#8ec5ff}
   <section class="card" id="download">
     <h2 data-i18n="dl_title"></h2>
     <p data-i18n="dl_android"></p>
-    <p><a class="btn" id="apk-link" href="downloads/iptv-pro-max-1.5.5.apk" download data-i18n="dl_btn"></a></p>
+    <p><a class="btn" id="apk-link" href="downloads/iptv-pro-max-1.5.6.apk" download data-i18n="dl_btn"></a></p>
     <p class="muted" data-i18n="dl_meta"></p>
     <p class="muted" id="dl-code"></p>
     <h3 data-i18n="dl_win_t"></h3>
@@ -198,7 +198,7 @@ a{color:#8ec5ff}
 
 <script>
 /* ===== Launch config: Whop checkout links.
-   APK file: copy iptv-pro-max-1.5.5.apk to downloads/ at deploy; set the Downloader code. ===== */
+   APK file: copy iptv-pro-max-1.5.6.apk to downloads/ at deploy; set the Downloader code. ===== */
 const WHOP_LINKS = { egypt: "https://whop.com/iptv-pro-max/iptv-pro-max-lifetime-egypt", intl: "https://whop.com/iptv-pro-max/iptv-pro-max-lifetime-saudi-other" };
 /* Auto-activation: when true, buy buttons go through the activation server,
    which attaches device_id as Whop checkout metadata (a plain ?device_id=
@@ -228,7 +228,7 @@ ar:{
  dl_title:"⬇ تحميل التطبيق",
  dl_android:"تطبيق واحد لكل أجهزتك: أندرويد (موبايل + Android TV). حمّل التطبيق مجانًا وجرّبه 7 أيام:",
  dl_btn:"⬇ حمّل IPTV Pro Max",
- dl_meta:"الإصدار 1.5.5 · حجم الملف حوالي 6.7 ميجا · يعمل على أندرويد 5 أو أحدث",
+ dl_meta:"الإصدار 1.5.6 · حجم الملف حوالي 6.7 ميجا · يعمل على أندرويد 5 أو أحدث",
  dl_code:"📺 على الشاشة؟ حمّل بتطبيق Downloader واكتب الكود: ",
  dl_win_t:"🪟 على ويندوز — كمبيوتر ولابتوب",
  dl_win:"نفس التطبيق على ويندوز 10/11: واجهة بـ10 لغات، دوريات عالمية فقط، تجربة مجانية 7 أيام ثم تفعيل مدى الحياة بـ2 دولار في مصر (أو 100 جنيه عبر InstaPay داخل مصر) و4 دولارات في باقي العالم. ضيف اشتراكك القانوني واستمتع — التطبيق مشغّل فقط ولا يحتوي قنوات أو أفلام مدمجة. الدعم على تيليجرام @IPTVProMaxSupportBot. ملحوظة: قد يحذّر ويندوز أن الناشر غير معروف لأن المثبّت غير موقّع بعد — فك ضغط الملف وشغّل «IPTV Pro Max.exe»، ولو ظهر التحذير اضغط «مزيد من المعلومات» ثم «تشغيل على أي حال».",
@@ -299,7 +299,7 @@ en:{
  dl_title:"⬇ Download the app",
  dl_android:"One app for all your devices: Android (phone + Android TV). Download it free and try it for 7 days:",
  dl_btn:"⬇ Download IPTV Pro Max",
- dl_meta:"Version 1.5.5 · File size about 6.7 MB · Works on Android 5 or newer",
+ dl_meta:"Version 1.5.6 · File size about 6.7 MB · Works on Android 5 or newer",
  dl_code:"📺 On a TV? Use the Downloader app and enter code: ",
  dl_win_t:"🪟 On Windows — PC & laptop",
  dl_win:"The same app on Windows 10/11: interface in 10 languages, global leagues only, 7-day free trial then lifetime activation: $2 in Egypt (or 100 EGP via InstaPay inside Egypt), $4 in the rest of the world. Add your legal subscription and enjoy — the app is a player only, with no built-in channels or movies. Support on Telegram @IPTVProMaxSupportBot. Note: Windows may warn the publisher is unknown because the installer is not code-signed yet — unzip and run “IPTV Pro Max.exe”; if the warning appears, click “More info” then “Run anyway”.",
@@ -354,7 +354,7 @@ en:{
 /* One Android app for everyone (Ehab 2026-12-23): single package,
    region pricing is detected inside the app. Set code to the new
    Downloader code when created; empty hides the code line. */
-const APK_FILE = { href: "downloads/iptv-pro-max-1.5.5.apk", code: "5713857" };
+const APK_FILE = { href: "downloads/iptv-pro-max-1.5.6.apk", code: "5713857" };
 function renderDownload(){
   document.getElementById("apk-link").href = APK_FILE.href;
   document.getElementById("dl-code").textContent = APK_FILE.code ? (T[lang].dl_code + APK_FILE.code) : "";
