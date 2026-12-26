@@ -1,8 +1,8 @@
 {
   "name": "IPTV Pro Max",
   "short_name": "IPTV Pro Max",
-  "version": "1.0.5",
-  "description": "IPTV Pro Max is one legal player app, also on VIDAA TVs. Add your legal subscription and enjoy: plays your own Xtream/M3U playlist, no built-in channels or content. Interface in 10 languages, global leagues only, 7-day free trial, then lifetime activation: $1 in Egypt by Visa card only, $3 elsewhere. For any other payment method, contact us on Telegram @IPTVProMaxSupportBot. Support: Telegram https://t.me/IPTVProMaxSupportBot.",
+  "version": "1.0.7",
+  "description": "IPTV Pro Max is one legal player app, also on VIDAA TVs. Add your legal subscription and enjoy: plays your own Xtream/M3U playlist, no built-in channels or content. Interface in 10 languages, global leagues only, 7-day free trial, then lifetime activation by card (Visa): $1 in Egypt and $3 elsewhere. Other payment methods and support via Telegram only: https://t.me/IPTVProMaxSupportBot.",
   "vendor": "Ehab Dweidar",
   "homepage": "https://iptvpromax.app/",
   "privacy": "https://iptvpromax.app/privacy.html",
