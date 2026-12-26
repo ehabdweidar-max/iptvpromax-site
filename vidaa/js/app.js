@@ -61,9 +61,9 @@ function deviceId(){var d=LS.get('device',null);if(!d){var c='0123456789ABCDEFGH
 function trialDaysLeft(){var first=LS.get('first',null);if(!first){first=Date.now();LS.set('first',first);}var left=7-Math.floor((Date.now()-first)/86400000);return left;}
 function isActivated(){return LS.get('activated',false)===true;}
 function canUse(){return isActivated()||trialDaysLeft()>0;}
-/* Regional lifetime price (like Android Egypt edition): Egypt $2, rest $4.
+/* Regional lifetime price (like Android Egypt edition): Egypt $1, rest $3.
    Country is detected from the public IP (ipwho.is, then ipapi.co) and
-   cached for 7 days; if detection fails the price stays $4. */
+   cached for 7 days; if detection fails the price stays $3. */
 var pricingCache=LS.get('pricingCountry',null);
 var pricingCountry=(pricingCache&&pricingCache.country&&Date.now()-pricingCache.at<7*86400000)?pricingCache.country:null;
 var pricingPromise=null;
@@ -495,31 +495,16 @@ function renderSettings(){content.innerHTML='<h1>'+esc(t('settings'))+'</h1>'+
 '<h2>'+esc(t('activate'))+'</h2><p class="small">'+esc(t('device'))+': <b>'+esc(deviceId())+'</b></p><p class="small" id="priceLine"></p>'+
 '<p class="small">'+esc(isActivated()?t('activated'):(trialDaysLeft()>0?t('trial')(trialDaysLeft()):t('expired')))+'</p>'+
 '<label>'+esc(t('code'))+'</label><input id="actCode" class="focusable" placeholder="XXXX-XXXX-XXXX">'+
-'<div class="row"><button class="focusable btn" id="actBtn">'+esc(t('activate'))+'</button><button class="focusable btn" id="buyBtn"></button></div><div id="instapayBox"></div>'+
-'<h2>'+esc(t('support'))+'</h2><p class="small">Telegram: @IPTVProMaxSupportBot<br>WhatsApp: 01067546219<br>Email: ehab2000eg@hotmail.com</p>'+
+'<div class="row"><button class="focusable btn" id="actBtn">'+esc(t('activate'))+'</button><button class="focusable btn" id="buyBtn"></button></div><div id="payBox"></div>'+
+'<h2>'+esc(t('support'))+'</h2><p class="small">Telegram: @IPTVProMaxSupportBot<br>Telegram: @IPTVProMaxSupportBot<br>Email: @IPTVProMaxSupportBot on Telegram</p>'+
 '<p class="small">'+esc(t('legal'))+'</p><p class="small">IPTV Pro Max v1.0.3</p>';
 document.getElementById('langSel').onchange=function(e){lang=e.target.value;LS.set('lang',lang);applyLang();show('settings');};var buy=document.getElementById('buyBtn');if(buy)buy.onclick=function(){detectCountry().then(function(){window.open('https://iptv-activation.ehab2000eg.workers.dev/checkout?region='+checkoutRegion()+'&device_id='+encodeURIComponent(deviceId()),'_blank');});};
 document.getElementById('actBtn').onclick=function(){verifyCode(val('actCode')).then(function(ok){
 if(ok){LS.set('activated',true);toast('✓ '+t('activated'));renderMenu();show('home');}else toast(t('err'));});};
 refreshPricingUI();detectCountry();firstFocus();}
-function priceLine(el){if(el)el.textContent=lang==='ar'?'التفعيل مدى الحياة: 2 دولار داخل مصر بالبطاقة أو 100 جنيه عبر InstaPay، و4 دولار خارج مصر — تجربة مجانية 7 أيام':'Lifetime activation: $2 in Egypt by card or 100 EGP via InstaPay, $4 elsewhere — 7-day free trial';}
-function refreshPricingUI(){priceLine(document.getElementById('priceLine'));
+function priceLine(el){if(el)el.textContent=lang==='ar'?'التفعيلgetElementById('priceLine'));
 var buy=document.getElementById('buyBtn');if(buy)buy.textContent='$'+priceUsd()+' — '+(lang==='ar'?'ادفع بالبطاقة':'Pay by card');
-var box=document.getElementById('instapayBox');if(!box)return;
-if(!isEgypt()){box.innerHTML='';return;}
-var ar=lang==='ar';
-box.innerHTML='<h2>InstaPay — '+(ar?'داخل مصر فقط':'Egypt only')+'</h2><p class="small">'+
-(ar?'السعر ثابت: 100 جنيه مصري عبر InstaPay إلى ehab147000@instapay. بعد الدفع ابعت صورة الإيصال ورقم جهازك ('+esc(deviceId())+') على تيليجرام @IPTVProMaxSupportBot أو واتساب، وسنرسل لك كود التفعيل بعد تأكيد وصول التحويل. التفعيل بـInstaPay يدوي وليس فوريًا.'
-:'Fixed price: 100 EGP via InstaPay to ehab147000@instapay. After paying, send the receipt and your Device ID ('+esc(deviceId())+') on Telegram @IPTVProMaxSupportBot or WhatsApp, and we will send your activation code once the transfer is confirmed. InstaPay activation is manual, not instant.')+
-'</p><div class="row"><button class="focusable btn" id="instapayBtn">'+(ar?'افتح InstaPay':'Open InstaPay')+'</button>'+
-'<button class="focusable btn" id="instapayTgBtn">'+(ar?'تيليجرام: إرسال الإيصال':'Telegram: send receipt')+'</button>'+
-'<button class="focusable btn" id="instapayWaBtn">'+(ar?'واتساب: إرسال الإيصال':'WhatsApp: send receipt')+'</button></div>';
-document.getElementById('instapayBtn').onclick=function(){window.open('https://ipn.eg/S/ehab147000/instapay/4QYWVX','_blank');};
-document.getElementById('instapayTgBtn').onclick=function(){window.open('https://t.me/IPTVProMaxSupportBot','_blank');};
-document.getElementById('instapayWaBtn').onclick=function(){var msg=ar?
-'مرحبًا، عايز أفعّل IPTV Pro Max على شاشة Hisense VIDAA من داخل مصر بـInstaPay (100 جنيه). رقم جهازي: '+deviceId()+'. هبعت لك صورة الإيصال هنا بعد الدفع.':
-'Hello, I want to activate IPTV Pro Max on a Hisense VIDAA TV from inside Egypt via InstaPay (100 EGP). My device ID: '+deviceId()+'. I will send the receipt here after paying.';
-window.open('https://wa.me/201067546219?text='+encodeURIComponent(msg),'_blank');};}
+var box=document.getElementById('payBox');if(box){box.innerHTML='<p style="color:#d6dde8;font-size:18px;line-height:1.6">'+(lang==='ar'?'الدفع ببطاقة Visa فقط: 1 دولار داخل مصر، و3 دولارات خارج مصر. لأي وسيلة دفع أخرى تواصل على تيليجرام @IPTVProMaxSupportBot':'Visa card only: $1 in Egypt, $3 elsewhere. For any other payment method, contact us on Telegram @IPTVProMaxSupportBot')+'</p><button id="tgBtn" style="background:#229ED9;color:#fff;border:0;border-radius:8px;padding:10px 18px;font-size:18px;cursor:pointer">'+(lang==='ar'?'تيليجرام':'Telegram')+'</button>';document.getElementById('tgBtn').onclick=function(){window.open('https://t.me/IPTVProMaxSupportBot','_blank');};}}
 function renderPaywall(){content.innerHTML='<h1>'+esc(t('expired'))+'</h1><p class="small">'+esc(t('device'))+': <b>'+esc(deviceId())+'</b></p><p class="small" id="priceLine"></p>'+
 '<div class="row"><button class="focusable btn" id="pwBtn">'+esc(t('activate'))+'</button></div>';
 refreshPricingUI();detectCountry();document.getElementById('pwBtn').onclick=function(){show('settings');};firstFocus();}
