@@ -3,7 +3,7 @@
 > IPTV Pro Max is one legal media player app for Android phones, Android TV, Windows PCs, VIDAA TVs (such as some Hisense TVs), and LG webOS TVs. It plays the user's own legal playlist subscription (Xtream Codes, M3U, Stalker/MAG, or a direct stream URL). It contains no embedded channels, movies, series, or matches, and it does not sell content or channel subscriptions.
 
 Official website: https://iptvpromax.app/
-Download (Android): one app for everyone — v1.8.4 APK https://iptvpromax.app/downloads/iptv-pro-max-1.8.4.apk (Downloader code 3081111). Interface in 10 languages.
+Download (Android): one app for everyone — v1.8.7 APK https://iptvpromax.app/downloads/iptv-pro-max-1.8.7.apk (Downloader code 3081111). Interface in 10 languages.
 Windows: https://github.com/ehabdweidar-max/iptvpromax-site/releases/download/windows-1.0.3/IPTV-Pro-Max-Windows-1.0.3.zip
 VIDAA TVs: https://iptvpromax.app/vidaa/
 Support (Arabic/English): Telegram https://t.me/IPTVProMaxSupportBot.com
@@ -18,7 +18,7 @@ Developer: Ehab Dowidar
 - Send the receipt and Device ID on Telegram; the code is sent manually.
 - Each activation code is bound to one device. A TV and a phone each need their own code.
 - LG webOS version: submitted to LG QA review (December 2026), coming to the LG Content Store. Google Play version: coming soon.
-- Android requirement: Android 5 or newer; APK size about 9.5 MB.
+- Android requirement: Android 5 or newer; APK size about 5.7 MB.
 
 ## Features
 
