@@ -1,5 +1,5 @@
 'use strict';
-/* IPTV Pro Max v1.0.8 — Android 1.9.0 parity build (full search, step-by-step Back, category scrolling, Continue Watching posters+remaining, auto-activation). — one legal player app, also on Hisense VIDAA TVs. No embedded content. */
+/* IPTV Pro Max v1.0.9 — Android 1.9.0 parity build + background Recently Added refresh on open (full search, step-by-step Back, category scrolling, Continue Watching posters+remaining, auto-activation). — one legal player app, also on Hisense VIDAA TVs. No embedded content. */
 var LS={get:function(k,d){try{var v=localStorage.getItem('ipm_'+k);return v?JSON.parse(v):d;}catch(e){return d;}},
 set:function(k,v){try{localStorage.setItem('ipm_'+k,JSON.stringify(v));}catch(e){}}};
 var lang=LS.get('lang','en');if(!['ar','en','de','fr','es','pt','tr','it','nl','pl'].includes(lang))lang='en';
@@ -47,7 +47,7 @@ function getResume(){var r=LS.get(plKey('resume'),[]),dirty=false;
 r.forEach(function(x){if(isLiveItem(x)&&x.pos){x.pos=0;dirty=true;}});
 if(dirty)LS.set(plKey('resume'),r);return r;}
 function setResume(v){LS.set(plKey('resume'),v);}
-function activatePlaylist(id){state.activeId=id;LS.set('activeId',id);state.items=[];state.selCat=null;}
+function activatePlaylist(id){state.activeId=id;LS.set('activeId',id);state.items=[];state.selCat=null;scheduleRecentRefresh();}
 function deletePlaylist(id){var wasActive=state.activeId===id;
 state.playlists=state.playlists.filter(function(pl){return pl.id!==id;});
 LS.set('playlists',state.playlists);
@@ -329,15 +329,26 @@ function memSet(key,data){state.cache[key]={ts:Date.now(),data:data};}
 function diskGet(key){var e=LS.get('cache_'+key,null);return e&&e.data?e.data:null;}
 function diskSet(key,data){try{LS.set('cache_'+key,{ts:Date.now(),data:data});}catch(e){}}
 function trimItems(items){return items.slice(0,300).map(function(it){return{kind:it.kind,id:it.id,name:it.name,img:it.img,url:it.url,cat:it.cat||'',plot:(it.plot||'').slice(0,300),cast:it.cast||'',rating:it.rating||'',year:it.year||'',added:it.added||0};});}
-var refreshAt={};
+var refreshAt={},inflight={};
+function runLoader(key,loader,trim){
+if(inflight[key])return inflight[key];
+var p=loader().then(function(data){memSet(key,data);diskSet(key,trim?trim(data):data);return data;});
+inflight[key]=p;
+var clear=function(){if(inflight[key]===p)delete inflight[key];};
+p.then(clear,clear);return p;}
 function cacheFirst(key,loader,onCached,trim){
-var mem=memGet(key);if(mem){if(onCached)onCached(mem);
-if(Date.now()-(refreshAt[key]||0)>600000){refreshAt[key]=Date.now();
-loader().then(function(data){memSet(key,data);diskSet(key,trim?trim(data):data);
-if(onCached)onCached(data);}).catch(function(){});}
-return Promise.resolve(mem);}
+/* Movies/Series all-items (the Recently Added + search source) stay
+   fresh in memory for the same ~10 min as the background-refresh
+   throttle, so search sees the warmed list instead of a stale
+   snapshot; every other key keeps the original 60s freshness. */
+var freshMs=/_items_(movie|series)_all$/.test(key)?600000:60000;
+var entry=state.cache[key];
+if(entry&&Date.now()-entry.ts<freshMs){if(onCached)onCached(entry.data);
+if(freshMs===60000&&Date.now()-(refreshAt[key]||0)>600000){refreshAt[key]=Date.now();
+runLoader(key,loader,trim).then(function(data){if(onCached)onCached(data);}).catch(function(){});}
+return Promise.resolve(entry.data);}
 var disk=diskGet(key);if(disk&&onCached)onCached(disk);
-return loader().then(function(data){memSet(key,data);diskSet(key,trim?trim(data):data);return data;})
+return runLoader(key,loader,trim)
 .catch(function(e){if(disk)return disk;throw e;});}
 function fetchJson(url){return xtFetch(url).then(function(r){return r.json();});}
 function fetchText(url){return xtFetch(url).then(function(r){return r.text();});}
@@ -356,6 +367,28 @@ var act=kind==='live'?'get_live_streams':kind==='movie'?'get_vod_streams':'get_s
 var url=xtUrl(pl,act,catId?'&category_id='+encodeURIComponent(catId):'');
 return fetchJson(url).then(function(a){return (a||[]).map(function(s){return mapXt(pl,kind,s);});});
 },onCached,trimItems);}
+/* 1.0.9 (Ehab 2026-12-27): on app open / playlist auto-load, refresh
+   Recently Added (Movies + Series) only, in the background after the
+   UI is up, so search finds new titles without entering the section.
+   Cache-first (existing cache keeps serving meanwhile), sequential
+   reuse of the exact Recently Added source getItems(kind,null),
+   throttled to ~10 min per playlist (persisted across restarts).
+   No live/categories, no full-playlist refresh: M3U is skipped
+   because its only source is the whole playlist file. Failures are
+   silent and leave the cache untouched; search still fetches on its
+   own if this was throttled/skipped. No player/buffer changes. */
+var recentBgTimer=null;
+function scheduleRecentRefresh(){
+if(recentBgTimer)clearTimeout(recentBgTimer);
+recentBgTimer=setTimeout(function(){recentBgTimer=null;refreshRecentBackground();},2000);}
+function refreshRecentBackground(){
+var pl=activePl();if(!pl||pl.type!=='xtream'||!canUse())return;
+var now=Date.now(),last=LS.get('recentRefreshAt_'+pl.id,0)||0;
+if(now-last<600000)return;
+LS.set('recentRefreshAt_'+pl.id,now);
+getItems('movie',null).catch(function(){}).then(function(){
+if(!activePl()||activePl().id!==pl.id)return;
+return getItems('series',null).catch(function(){});}).catch(function(){});}
 function mapXt(pl,kind,s){var id=s.stream_id||s.series_id;
 var ext=kind==='live'?'ts':(s.container_extension||'mp4');
 var base=kind==='live'?'live':kind==='movie'?'movie':'series';
@@ -997,7 +1030,7 @@ function renderSettings(){content.innerHTML='<h1>'+esc(t('settings'))+'</h1>'+
 '<div class="row"><button class="focusable btn" id="actBtn">'+esc(t('activate'))+'</button><button class="focusable btn" id="buyBtn"></button></div><div id="otherPayBox"></div>'+
 '<div style="display:flex;gap:60px;justify-content:center"><div style="text-align:center"><p class="small" id="payQrLabel"></p><div id="payQr"></div></div><div style="text-align:center"><p class="small">Telegram @IPTVProMaxSupportBot</p><div id="tgQr"></div></div></div>'+
 '<h2>'+esc(t('support'))+'</h2><p class="small">Telegram: @IPTVProMaxSupportBot (t.me/IPTVProMaxSupportBot)</p>'+
-'<p class="small">'+esc(t('legal'))+'</p><p class="small">IPTV Pro Max v1.0.8</p>';
+'<p class="small">'+esc(t('legal'))+'</p><p class="small">IPTV Pro Max v1.0.9</p>';
 document.getElementById('langSel').onchange=function(e){lang=e.target.value;LS.set('lang',lang);applyLang();show('settings');};var buy=document.getElementById('buyBtn');if(buy)buy.onclick=function(){detectCountry().then(function(){window.open('https://iptv-activation.ehab2000eg.workers.dev/checkout?region='+checkoutRegion()+'&device_id='+encodeURIComponent(deviceId()),'_blank');});};
 document.getElementById('actBtn').onclick=function(){verifyCode(val('actCode')).then(function(ok){
 if(ok){LS.set('activated',true);toast('✓ '+t('activated'));renderMenu();show('home');}else toast(t('err'));});};
@@ -1038,4 +1071,4 @@ if(j&&j.activated&&j.code){verifyCode(j.code).then(function(ok){if(ok){LS.set('a
 }).catch(function(){});}
 setInterval(pollActivation,30000);setTimeout(pollActivation,3000);
 
-ensurePlaylistIds();applyLang();show('home');detectCountry();
+ensurePlaylistIds();applyLang();show('home');detectCountry();scheduleRecentRefresh();
