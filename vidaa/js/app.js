@@ -1,5 +1,5 @@
 'use strict';
-/* IPTV Pro Max v1.0.7 — Android 1.9.0 parity build (full search, step-by-step Back, category scrolling, Continue Watching posters+remaining, auto-activation). — one legal player app, also on Hisense VIDAA TVs. No embedded content. */
+/* IPTV Pro Max v1.0.8 — Android 1.9.0 parity build (full search, step-by-step Back, category scrolling, Continue Watching posters+remaining, auto-activation). — one legal player app, also on Hisense VIDAA TVs. No embedded content. */
 var LS={get:function(k,d){try{var v=localStorage.getItem('ipm_'+k);return v?JSON.parse(v):d;}catch(e){return d;}},
 set:function(k,v){try{localStorage.setItem('ipm_'+k,JSON.stringify(v));}catch(e){}}};
 var lang=LS.get('lang','en');if(!['ar','en','de','fr','es','pt','tr','it','nl','pl'].includes(lang))lang='en';
@@ -127,7 +127,7 @@ if(fcat!==null&&fcat!==undefined)el=content.querySelector('.cat[data-cat="'+fcat
 if(!el&&fsrc!==null&&fi!==null)el=content.querySelector('.card[data-src="'+fsrc+'"][data-i="'+fi+'"]');
 if(el){setFocus(el);content.scrollTop=scroll;clearInterval(iv);}
 else if(tries>20)clearInterval(iv);},150);};} 
-function goBack(){if(navStack.length){var fn=navStack.pop();fn();}
+function goBack(){stopRelayPoll();if(navStack.length){var fn=navStack.pop();fn();}
 else if(state.screen&&state.screen!=='home'){show('home');}
 else{showExit();}}
 function showExit(){toast(lang==='ar'?'اضغط رجوع مرة أخرى للخروج':'Press Back again to exit');
@@ -143,7 +143,7 @@ Array.prototype.forEach.call(m.children,function(b){b.onclick=function(){navStac
 var tl=document.getElementById('trialLine');
 tl.textContent=isActivated()?t('activated'):(trialDaysLeft()>0?t('trial')(trialDaysLeft()):t('expired'));}
 setInterval(function(){var d=new Date();document.getElementById('clock').textContent=('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2);},1000);
-function show(screen){state.screen=screen;renderMenu();
+function show(screen){stopRelayPoll();state.screen=screen;renderMenu();
 if(!canUse()&&screen!=='settings'){renderPaywall();return;}
 if(screen==='home')renderHome();
 else if(screen==='search')renderSearch();
@@ -261,10 +261,10 @@ draw();});}).catch(function(){}).then(function(){
 if(--pending===0){loaded=true;draw();
 if(document.activeElement===inp)setFocus(inp);}});});}
 
-function renderPlaylists(){var h='<h1>'+esc(t('playlists'))+'</h1>';
+function renderPlaylists(){stopRelayPoll();var h='<h1>'+esc(t('playlists'))+'</h1>';
 state.playlists.forEach(function(p){var isAct=activePl()&&p.id===activePl().id;
 h+='<div class="row" style="margin-bottom:12px"><button class="focusable btn'+(isAct?' plActive':'')+'" data-act="'+esc(p.id)+'">'+esc(p.name)+' ('+esc(p.type)+') '+(isAct?'<span class="plBadge">'+esc(t('activeNow'))+'</span>':'<span class="plHint">'+esc(t('tapActivate'))+'</span>')+'</button><button class="focusable btn" data-del="'+esc(p.id)+'">'+esc(t('del'))+'</button></div>';});
-h+='<h2>'+esc(t('addXt'))+'</h2><label>'+esc(t('paste'))+'</label><textarea id="paste" class="focusable" rows="3"></textarea>'+
+h+=relayPhoneHtml()+'<h2>'+esc(t('addXt'))+'</h2><label>'+esc(t('paste'))+'</label><textarea id="paste" class="focusable" rows="3"></textarea>'+
 '<label>'+esc(t('name'))+'</label><input id="plName" class="focusable">'+
 '<label>'+esc(t('host'))+'</label><input id="plHost" class="focusable" placeholder="http://server:port">'+
 '<label>'+esc(t('user'))+'</label><input id="plUser" class="focusable">'+
@@ -272,7 +272,7 @@ h+='<h2>'+esc(t('addXt'))+'</h2><label>'+esc(t('paste'))+'</label><textarea id="
 '<div class="row"><button class="focusable btn" id="saveXt">'+esc(t('save'))+' Xtream</button></div>'+
 '<h2>'+esc(t('addM3u'))+'</h2><label>M3U URL</label><input id="m3uUrl" class="focusable">'+
 '<div class="row"><button class="focusable btn" id="saveM3u">'+esc(t('save'))+' M3U</button></div>';
-content.innerHTML=h;
+content.innerHTML=h;bindRelayPhone();
 Array.prototype.forEach.call(content.querySelectorAll('[data-act]'),function(b){b.onclick=function(){
 activatePlaylist(b.dataset.act);var pl=activePl();toast('✓ '+t('switched')+': '+(pl?pl.name:''));renderPlaylists();
 var nb=content.querySelector('[data-act="'+b.dataset.act+'"]');if(nb)setFocus(nb);};});
@@ -456,7 +456,7 @@ var nowFav=getFavs().some(function(f){return f.url===it.url;});
 document.getElementById('dFav').textContent=nowFav?t('remFav'):t('addFav');};
 Array.prototype.forEach.call(content.querySelectorAll('.actorBtn'),function(b){
 b.onclick=function(){openActor(b.dataset.actor);};});
-if(!it.plot)wikiSummary(it.name).then(function(s){var e=document.getElementById('dPlot');if(e)e.textContent=s||'—';});
+enrichDetail(it);
 if(it.kind==='series')loadEpisodes(it);}
 function openActor(name){navStack.push(captureView());state.detailItem=null;
 content.innerHTML='<h1>'+esc(name)+'</h1><p class="small" id="actorStatus">'+esc(t('loading'))+'</p><div id="actorGrid"></div>';
@@ -501,7 +501,7 @@ var f=document.getElementById('ppFlash');
 if(!f){f=document.createElement('div');f.id='ppFlash';document.getElementById('playerWrap').appendChild(f);}
 f.textContent=video.paused?'⏸':'▶';f.classList.remove('hidden');
 clearTimeout(togglePlay.t);togglePlay.t=setTimeout(function(){f.classList.add('hidden');},700);}
-function play(it){curItem=it;endScrub(false);hideReadout();
+function play(it){clearExtTracks();curItem=it;endScrub(false);hideReadout();
 document.getElementById('playerWrap').classList.remove('hidden');
 document.getElementById('pTitle').textContent=it.name;
 document.getElementById('btnSubs').textContent=t('subs');
@@ -514,8 +514,8 @@ var resume=getResume(),found=resume.filter(function(r){return r.url===it.url;})[
 video.onloadedmetadata=function(){if(!isLiveItem(it)&&found&&found.pos>10&&video.duration&&found.pos<video.duration-30)video.currentTime=found.pos;};
 video.play().catch(function(){pMsg(t('err'));});
 hideChrome();updateTimeline();saveResume(it,isLiveItem(it)?0:(found?found.pos:0));}
-/* Subtitles: embedded tracks only, user-choice via menu. No external subtitle
-   search/download and nothing is auto-enabled on play (verified v1.0.2). */
+/* Subtitles: embedded tracks via menu, plus user-chosen external
+   search/download (relay). Nothing is auto-searched or auto-enabled on play. */
 function saveResume(it,pos){var r=getResume().filter(function(x){return x.url!==it.url;});
 var dur=(curItem&&curItem.url===it.url&&isFinite(video.duration))?Math.floor(video.duration):(it.dur||0);
 r.unshift({kind:it.kind,name:it.name,img:it.img,url:it.url,pos:isLiveItem(it)?0:(pos||0),dur:dur});setResume(r.slice(0,24));}
@@ -611,18 +611,176 @@ showChrome(true);setFocus(this);});
 function trackMenu(kind){var p=document.getElementById('trackPanel');p.classList.remove('hidden');showChrome(true);
 var html='';
 if(kind==='subs'){var tracks=video.textTracks||[];
-html+='<button class="focusable" data-tr="-1">'+esc(t('off'))+'</button>';
+html+='<button class="focusable" data-tr="-1">'+esc(t('off'))+'</button>';html+='<button class="focusable" data-ext-search="1">'+esc(t('searchSubs'))+'</button>';
 for(var i=0;i<tracks.length;i++)html+='<button class="focusable" data-tr="'+i+'">'+esc(tracks[i].label||tracks[i].language||('Track '+(i+1)))+(tracks[i].mode==='showing'?' ●':'')+'</button>';
 if(!tracks.length)html+='<p class="small">'+esc(t('noTracks'))+'</p>';}
 else{var at=video.audioTracks||[];
 for(var j=0;j<at.length;j++)html+='<button class="focusable" data-au="'+j+'">'+esc(at[j].label||at[j].language||('Audio '+(j+1)))+(at[j].enabled?' ●':'')+'</button>';
 if(!at.length)html+='<p class="small">'+esc(t('noTracks'))+'</p>';}
 p.innerHTML=html;
-Array.prototype.forEach.call(p.querySelectorAll('button'),function(b){b.onclick=function(){
+Array.prototype.forEach.call(p.querySelectorAll('button'),function(b){b.onclick=function(){if(b.dataset.extSearch!==undefined){searchExternalSubs();return;}
 if(b.dataset.tr!==undefined){var idx=+b.dataset.tr;for(var i=0;i<video.textTracks.length;i++)video.textTracks[i].mode=(i===idx?'showing':'disabled');}
 if(b.dataset.au!==undefined){var a=+b.dataset.au;for(var j=0;j<video.audioTracks.length;j++)video.audioTracks[j].enabled=(j===a);}
 hideChrome();};});
 var first=p.querySelector('button');if(first)setFocus(first);}
+
+/* ---- Relay features (phone QR add / TMDB enrich / external subtitles) ----
+   Worker contract: POST /relay/session, GET /relay/poll (once-only payload),
+   GET /tmdb/search + /tmdb/details, GET /subs/search + /subs/download (VTT).
+   Plain fetch on purpose: never the WAF-gentle xtFetch queue (that is only
+   for the user's playlist servers). Subtitles are user-chosen only: nothing
+   is searched, downloaded or applied automatically. */
+var RELAY_BASE='https://iptv-activation.ehab2000eg.workers.dev';
+Object.assign(STR.ar,{addPhone:'📱 الإضافة من الهاتف (QR)',scanPhone:'امسح الرمز بهاتفك وأدخل بيانات قائمتك هناك',phoneCode:'الكود',phoneWait:'بانتظار الإرسال من الهاتف…',phoneExpired:'انتهت الجلسة، اضغط الزر مرة أخرى',searchSubs:'🔎 بحث عن ترجمة خارجية',subNone:'لا توجد ترجمات لهذا العنوان',subApplied:'تم تطبيق الترجمة'});
+Object.assign(STR.en,{addPhone:'📱 Add from phone (QR)',scanPhone:'Scan the code with your phone and enter your playlist details there',phoneCode:'Code',phoneWait:'Waiting for your phone…',phoneExpired:'Session expired, press the button again',searchSubs:'🔎 Search external subtitles',subNone:'No subtitles found for this title',subApplied:'Subtitle applied'});
+function relayFetch(path,opts,timeoutMs){
+var timeout=new Promise(function(_,reject){setTimeout(function(){reject(new Error('timeout'));},timeoutMs||15000);});
+return Promise.race([fetch(RELAY_BASE+path,opts),timeout]).then(function(r){
+if(!r.ok)throw new Error('http '+r.status);return r;});}
+function relayJson(path,opts){return relayFetch(path,opts).then(function(r){return r.json();});}
+function cleanTitle(name){return String(name||'').replace(/[\[\(].*?[\]\)]/g,' ')
+.replace(/\b(1080p|720p|480p|2160p|4k|uhd|fhd|hd|web-dl|bluray|x264|x265|hevc)\b/gi,' ')
+.replace(/\s+/g,' ').trim();}
+/* (a) Add from phone (QR): session -> QR + code -> poll 3s, max 10 min.
+   Polling stops on Back, on any screen change (show/goBack/renderPlaylists
+   hooks) and when the box leaves the DOM. Payload is once-only server-side. */
+var relayPoll={timer:null,deadline:0,gen:0};
+function stopRelayPoll(){relayPoll.gen++;
+if(relayPoll.timer){clearInterval(relayPoll.timer);relayPoll.timer=null;}}
+function relayPhoneHtml(){return '<h2>'+esc(t('addPhone'))+'</h2>'+
+'<div class="row"><button class="focusable btn" id="relayPhoneBtn">'+esc(t('addPhone'))+'</button></div>'+
+'<div id="relayPhoneBox"></div>';}
+function bindRelayPhone(){var b=document.getElementById('relayPhoneBtn');
+if(b)b.onclick=startRelayPhone;}
+function startRelayPhone(){stopRelayPoll();var gen=relayPoll.gen;
+var box=document.getElementById('relayPhoneBox');
+if(box)box.innerHTML='<p class="small">'+esc(t('loading'))+'</p>';
+relayJson('/relay/session',{method:'POST',headers:{'Content-Type':'application/json'},body:'{}'})
+.then(function(s){if(gen!==relayPoll.gen)return;
+box=document.getElementById('relayPhoneBox');if(!box||!s||!s.code)return;
+var url=s.url||(RELAY_BASE+'/relay/?code='+encodeURIComponent(s.code));
+var qr='';try{qr=QrCode.svg(url,240);}catch(e){}
+box.innerHTML='<p class="small">'+esc(t('scanPhone'))+'</p>'+
+(qr?'<div style="background:#fff;display:inline-block;padding:12px;line-height:0">'+qr+'</div>'
+:'<p class="small">'+esc(url)+'</p>')+
+'<p class="small">'+esc(t('phoneCode'))+': <b>'+esc(s.code)+'</b></p>'+
+'<p class="small" id="relayPhoneStatus">'+esc(t('phoneWait'))+'</p>';
+relayPoll.deadline=Date.now()+Math.min((s.expires_in||600)*1000,600000);
+relayPoll.timer=setInterval(function(){pollRelay(s,gen);},3000);})
+.catch(function(){if(gen!==relayPoll.gen)return;
+var b2=document.getElementById('relayPhoneBox');
+if(b2)b2.innerHTML='<p class="small">'+esc(t('err'))+'</p>';});}
+function pollRelay(s,gen){if(gen!==relayPoll.gen)return;
+if(Date.now()>relayPoll.deadline||!document.getElementById('relayPhoneBox')){
+stopRelayPoll();var st=document.getElementById('relayPhoneStatus');
+if(st)st.textContent=t('phoneExpired');return;}
+relayFetch('/relay/poll?code='+encodeURIComponent(s.code)+'&token='+encodeURIComponent(s.token||''),null,10000)
+.then(function(r){return r.json();}).then(function(r){
+if(gen!==relayPoll.gen||!r||!r.ready||!r.payload)return;
+stopRelayPoll();applyRelayPayload(r.payload);}).catch(function(){});}
+function applyRelayPayload(p){
+if(p&&p.type==='xtream'&&p.host&&p.user){
+addPlaylist({type:'xtream',name:p.name||p.host,
+host:normalizeUrl(p.host).replace(/\/+$/,''),user:p.user,pass:p.pass||''});}
+else if(p&&p.type==='m3u'&&p.url){var u=normalizeUrl(p.url);
+var xt=(typeof xtreamFromLink==='function')?xtreamFromLink(u):null;
+if(xt){xt.name=p.name||xt.host;addPlaylist(xt);}
+else addPlaylist({type:'m3u',name:p.name||'M3U',url:u});}
+else toast(t('err'));}
+/* (b) TMDB enrich of the detail screen: fills only what is missing
+   (story / cast with photos / poster / backdrop). Any failure is silent
+   and the existing Wikipedia story fallback still runs. */
+var enrichToken=0;
+function tmdbImg(p,size){if(!p)return '';
+return /^https?:\/\//i.test(p)?p:'https://image.tmdb.org/t/p/'+size+p;}
+function wikiFallback(it,tok){if(it.plot)return;
+wikiSummary(it.name).then(function(s){if(tok!==enrichToken)return;
+var e=document.getElementById('dPlot');if(e)e.textContent=s||'—';});}
+function enrichDetail(it){var tok=++enrichToken;
+if(!it||(it.kind!=='movie'&&it.kind!=='series')){wikiFallback(it,tok);return;}
+if(it.plot&&it.cast&&it.img)return;
+var type=it.kind==='series'?'tv':'movie',q=cleanTitle(it.name);
+if(!q){wikiFallback(it,tok);return;}
+relayJson('/tmdb/search?q='+encodeURIComponent(q)+'&type='+type+'&lang='+encodeURIComponent(lang))
+.then(function(r){var res=(r&&r.results)||(Array.isArray(r)?r:[]);
+if(!res.length||res[0].id==null)throw new Error('no-match');
+return relayJson('/tmdb/details?type='+type+'&id='+encodeURIComponent(res[0].id)+'&lang='+encodeURIComponent(lang));})
+.then(function(d){if(tok!==enrichToken||!d)return;
+applyTmdb(it,d);
+if(!it.plot&&!d.overview)wikiFallback(it,tok);})
+.catch(function(){if(tok===enrichToken)wikiFallback(it,tok);});}
+function applyTmdb(it,d){
+var plot=document.getElementById('dPlot');
+if(plot&&!it.plot&&d.overview)plot.textContent=d.overview;
+var poster=content.querySelector('.detail .poster');
+if(poster&&!it.img&&d.poster_path)poster.src=tmdbImg(d.poster_path,'w500');
+var detail=content.querySelector('.detail');
+if(detail&&d.backdrop_path){var bg=tmdbImg(d.backdrop_path,'w780');
+if(/^https:\/\//.test(bg)){detail.style.backgroundImage=
+'linear-gradient(rgba(10,12,20,.88),rgba(10,12,20,.88)),url("'+bg+'")';
+detail.style.backgroundSize='cover';detail.style.backgroundPosition='center';}}
+var cast=(d.credits&&d.credits.cast)||[];
+if(it.cast||!cast.length)return;
+var eps=document.getElementById('dEps');if(!eps||!eps.parentNode)return;
+var div=document.createElement('div');
+div.innerHTML='<h2>'+esc(t('cast'))+'</h2><div class="row">'+
+cast.slice(0,12).map(function(c){if(!c||!c.name)return '';
+var ph=c.profile_path?'<img src="'+esc(tmdbImg(c.profile_path,'w185'))+'" style="width:44px;height:44px;object-fit:cover;border-radius:50%;vertical-align:middle" onerror="this.style.display=\'none\'"> ':'';
+return '<button class="focusable btn" data-actor="'+esc(c.name)+'">'+ph+esc(c.name)+
+(c.character?' <span class="small">('+esc(c.character)+')</span>':'')+'</button>';}).join('')+'</div>';
+eps.parentNode.insertBefore(div,eps);
+Array.prototype.forEach.call(div.querySelectorAll('[data-actor]'),function(b){
+b.onclick=function(){if(typeof openActor==='function')openActor(b.dataset.actor);
+else{state.searchQuery=b.dataset.actor;show('search');}};});}
+/* (c) External subtitles: searched/downloaded/applied ONLY when the user
+   picks them in the player subtitles menu. Never stored, so a relay
+   subtitle is never auto-applied on a later play. */
+function clearExtTracks(){try{
+Array.prototype.forEach.call(video.querySelectorAll('track[data-ext]'),function(x){
+if(x.dataset.blobUrl){try{URL.revokeObjectURL(x.dataset.blobUrl);}catch(e){}}
+x.remove();});}catch(e){}}
+function applyVttText(vtt,subLang,label){
+if(!/^WEBVTT/.test(String(vtt).trim()))
+vtt='WEBVTT\n\n'+String(vtt).replace(/\r+/g,'').replace(/(\d{2}:\d{2}:\d{2}),(\d{3})/g,'$1.$2');
+var url=URL.createObjectURL(new Blob([vtt],{type:'text/vtt'}));
+if(typeof applyExtSub==='function'){applyExtSub(url);return;}
+clearExtTracks();
+var tr=document.createElement('track');tr.kind='subtitles';
+tr.label=label||'External';tr.srclang=subLang||lang;tr.src=url;
+tr.default=true;tr.dataset.ext='1';tr.dataset.blobUrl=url;
+video.appendChild(tr);
+setTimeout(function(){for(var i=0;i<video.textTracks.length;i++)
+video.textTracks[i].mode=(i===video.textTracks.length-1?'showing':'disabled');},400);}
+function subPanel(html){var p=document.getElementById('trackPanel');
+p.classList.remove('hidden');showChrome(true);p.innerHTML=html;
+clearTimeout(chromeTimer);chromeTimer=setTimeout(hideChrome,30000);return p;}
+function searchExternalSubs(){var item=curItem;
+var q=cleanTitle(String(item?item.name:'').replace(/\s+S\d+E\d+.*$/i,''));
+subPanel('<p class="small">'+esc(t('loading'))+'</p>');
+if(!q){subPanel('<p class="small">'+esc(t('subNone'))+'</p>');return;}
+relayJson('/subs/search?q='+encodeURIComponent(q)+'&lang='+encodeURIComponent(lang))
+.then(function(r){if(curItem!==item)return;
+var res=(r&&r.results)||[];
+if(!res.length){subPanel('<p class="small">'+esc(t('subNone'))+'</p>');return;}
+var p=subPanel(res.slice(0,20).map(function(s,i){
+return '<button class="focusable" data-sub-i="'+i+'">'+
+esc(s.title||('Subtitle '+(i+1)))+(s.lang?' ('+esc(s.lang)+')':'')+'</button>';}).join(''));
+Array.prototype.forEach.call(p.querySelectorAll('button'),function(b){
+b.onclick=function(){downloadExternalSub(res[+b.dataset.subI],item);};});
+var first=p.querySelector('button');if(first)setFocus(first);})
+.catch(function(){if(curItem===item)
+subPanel('<p class="small">'+esc(t('err'))+'</p>');});}
+function downloadExternalSub(s,item){if(!s||!s.download_url)return;
+subPanel('<p class="small">'+esc(t('loading'))+'</p>');
+relayFetch(s.download_url.indexOf('/subs/download')>=0?s.download_url.replace(/^https?:\/\/[^/]+/,''):'/subs/download?url='+encodeURIComponent(s.download_url))
+.then(function(r){return r.text();}).then(function(vtt){
+if(curItem!==item)return;
+if(!vtt||vtt.indexOf('-->')<0)throw new Error('bad-vtt');
+applyVttText(vtt,s.lang,s.title);
+hideChrome();toast('✓ '+t('subApplied'));})
+.catch(function(){if(curItem===item)
+subPanel('<p class="small">'+esc(t('err'))+'</p>');});}
+
 /* ---- Matches (TheSportsDB free demo key) ---- */
 var LEAGUES=[{id:4829,ar:'الدوري المصري',en:'Egyptian Premier League'},{id:4668,ar:'الدوري السعودي',en:'Saudi Pro League'},
 {id:4720,ar:'دوري أبطال أفريقيا',en:'CAF Champions League'},{id:5057,ar:'الكونفدرالية الأفريقية',en:'CAF Confederation Cup'},
@@ -839,7 +997,7 @@ function renderSettings(){content.innerHTML='<h1>'+esc(t('settings'))+'</h1>'+
 '<div class="row"><button class="focusable btn" id="actBtn">'+esc(t('activate'))+'</button><button class="focusable btn" id="buyBtn"></button></div><div id="otherPayBox"></div>'+
 '<div style="display:flex;gap:60px;justify-content:center"><div style="text-align:center"><p class="small" id="payQrLabel"></p><div id="payQr"></div></div><div style="text-align:center"><p class="small">Telegram @IPTVProMaxSupportBot</p><div id="tgQr"></div></div></div>'+
 '<h2>'+esc(t('support'))+'</h2><p class="small">Telegram: @IPTVProMaxSupportBot (t.me/IPTVProMaxSupportBot)</p>'+
-'<p class="small">'+esc(t('legal'))+'</p><p class="small">IPTV Pro Max v1.0.7</p>';
+'<p class="small">'+esc(t('legal'))+'</p><p class="small">IPTV Pro Max v1.0.8</p>';
 document.getElementById('langSel').onchange=function(e){lang=e.target.value;LS.set('lang',lang);applyLang();show('settings');};var buy=document.getElementById('buyBtn');if(buy)buy.onclick=function(){detectCountry().then(function(){window.open('https://iptv-activation.ehab2000eg.workers.dev/checkout?region='+checkoutRegion()+'&device_id='+encodeURIComponent(deviceId()),'_blank');});};
 document.getElementById('actBtn').onclick=function(){verifyCode(val('actCode')).then(function(ok){
 if(ok){LS.set('activated',true);toast('✓ '+t('activated'));renderMenu();show('home');}else toast(t('err'));});};
